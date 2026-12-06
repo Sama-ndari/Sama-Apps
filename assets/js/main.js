@@ -513,18 +513,36 @@ function renderMedia(app) {
     videosSection.hidden = false;
     videosSection.innerHTML = videoList.map(function (v, idx) {
       var vTitle = (getLang() === "fr" && v.title_fr) ? v.title_fr : (v.title || t("video_demo"));
-      var vimeoId = v.url.replace("https://player.vimeo.com/video/", "").split("?")[0];
       var fsLabel = t("video_fullscreen");
-      return '<div class="app-video">' +
-        '<div class="app-video__header">' +
-          '<h3>' + t("video_demo") + " " + (idx + 1) + ": " + vTitle + '</h3>' +
-          '<a href="https://vimeo.com/' + vimeoId + '" target="_blank" rel="noopener" class="btn-fullscreen">' +
-            '<i class="bi bi-fullscreen"></i> <span>' + fsLabel + '</span>' +
-          '</a>' +
-        '</div>' +
-        '<div class="video-wrapper">' +
+      var isVimeo = v.url.indexOf("player.vimeo.com") !== -1;
+      var heading = '<h3>' + t("video_demo") + " " + (idx + 1) + ": " + vTitle + '</h3>';
+      var link, player;
+
+      if (isVimeo) {
+        var vimeoId = v.url.replace("https://player.vimeo.com/video/", "").split("?")[0];
+        link = '<a href="https://vimeo.com/' + vimeoId + '" target="_blank" rel="noopener" class="btn-fullscreen">' +
+          '<i class="bi bi-fullscreen"></i> <span>' + fsLabel + '</span></a>';
+        player = '<div class="video-wrapper">' +
           '<iframe src="' + v.url + '?title=0&byline=0&portrait=0&color=4CAF50&playsinline=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; web-share" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="' + vTitle + '"></iframe>' +
-        '</div>' +
+          '</div>';
+      } else {
+        /* Self-hosted file: the native player already offers fullscreen, so the
+           header link opens the file directly instead of duplicating it. */
+        link = '<a href="' + v.url + '" target="_blank" rel="noopener" class="btn-fullscreen">' +
+          '<i class="bi bi-fullscreen"></i> <span>' + fsLabel + '</span></a>';
+        var poster = v.poster ? ' poster="' + v.poster + '"' : "";
+        var shapeClass = v.portrait ? " video-wrapper--portrait" : "";
+        player = '<div class="video-wrapper' + shapeClass + '">' +
+          '<video controls playsinline preload="metadata"' + poster +
+            ' title="' + vTitle + '">' +
+            '<source src="' + v.url + '" type="video/mp4">' +
+          '</video>' +
+          '</div>';
+      }
+
+      return '<div class="app-video">' +
+        '<div class="app-video__header">' + heading + link + '</div>' +
+        player +
       '</div>';
     }).join("");
   }

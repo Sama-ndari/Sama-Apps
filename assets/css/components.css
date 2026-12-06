@@ -408,6 +408,26 @@
 
 .app-content__main { min-width: 0; }
 
+/* The sidebar scrolls with the page, and once its last card is fully on
+   screen it stays there for the rest of the article.
+   Anchored by its bottom rather than its top: the column is taller than a
+   laptop viewport, so pinning the top would park the first card and put the
+   legal links permanently out of reach. Anchoring the bottom also keeps a
+   single page scrollbar — no second one inside the card.
+   Scoped above 1024px; below that the grid is one column, where pinning
+   anything would strand it mid-page. */
+@media (min-width: 1025px) {
+  .app-sidebar {
+    position: sticky;
+    /* Explicit rather than inherited from the grid: a stretched item fills the
+       row and never sticks. */
+    align-self: start;
+    top: auto;
+    bottom: 24px;
+  }
+  .app-sidebar > :last-child { margin-bottom: 0; }
+}
+
 /* Screenshots */
 .app-screenshots { margin-bottom: 36px; }
 
@@ -715,6 +735,24 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* Self-hosted vertical clips (phone-shot promos): the 16:9 box above would
+   letterbox them into two black bars, so they get their own aspect ratio and
+   are capped by viewport height rather than width. */
+.video-wrapper--portrait {
+  padding-bottom: 0;
+  height: min(70vh, 620px);
+  aspect-ratio: 9 / 16;
+  width: auto;
+  margin-inline: auto;
+}
+.video-wrapper--portrait video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
 }
 
 /* ========== RESPONSIVE ========== */

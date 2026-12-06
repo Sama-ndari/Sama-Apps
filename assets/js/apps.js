@@ -167,6 +167,13 @@ const APPS = [
     ],
     videos: [
       {
+        url: appAsset("esama", "videos/esama-promo.mp4"),
+        poster: appAsset("esama", "videos/esama-promo-poster.webp"),
+        portrait: true,
+        title: "E-Sama is more than an app",
+        title_fr: "E-Sama, plus qu'une appli"
+      },
+      {
         url: "https://player.vimeo.com/video/1176175794",
         title: "Manage stock without internet",
         title_fr: "Gérer son stock sans internet"
