@@ -130,7 +130,7 @@ const APPS = [
     unlisted: false,
     price: "license",
     hasGuide: true,
-    version: "1.0.3",
+    version: "1.0.4",
     languages: ["English", "Fran\u00e7ais", "Kiswahili"],
     icon: appAsset("esama", "icon.webp"),
     screenshots: [
@@ -317,7 +317,7 @@ const APPS = [
     category: "Productivity",
     price: "free",
     hasGuide: true,
-    version: "1.0.6",
+    version: "1.0.7",
     languages: ["English", "Fran\u00e7ais"],
     icon: appAsset("velora", "icon.webp"),
     screenshots: [
