@@ -51,6 +51,15 @@ E-Sama's text in `assets/js/legal-full.js`, regenerate them:
 node scripts/generate-static-legal.js esama
 ```
 
+## Before each push
+
+```bash
+node scripts/version-assets.js
+```
+
+It adds a version number to the CSS and JS links. Without it, a visitor who came
+recently can get the new page with the old files, and the page looks empty.
+
 ## Author
 
 Built by [Samandari](https://www.samandari.dev/)
