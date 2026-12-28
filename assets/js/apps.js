@@ -342,6 +342,8 @@ const APPS = [
       appAsset("velora", "screenshots/velora-backup.webp"),
       appAsset("velora", "screenshots/velora-settings.webp"),
       appAsset("velora", "screenshots/velora-lockscreen.webp"),
+      appAsset("velora", "screenshots/velora-alarm.webp"),
+      appAsset("velora", "screenshots/velora-dark.webp"),
       // Temporarily hidden while Velora is free:
       // appAsset("velora", "screenshots/velora-license-activate.webp"),
       // appAsset("velora", "screenshots/velora-license-buy.webp"),
