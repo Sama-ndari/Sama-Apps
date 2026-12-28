@@ -20,8 +20,8 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://apps.samandari.dev";
 const LANG = "en";
 const PAGES = {
-  privacy: { title: "Privacy Policy", other: "terms" },
-  terms: { title: "Terms of Service", other: "privacy" },
+  privacy: { title: "Privacy Policy", hook: "What the app keeps, where, and what you can delete.", other: "terms" },
+  terms: { title: "Terms of Service", hook: "The rules for using the app.", other: "privacy" },
 };
 const LANGUAGE_NAMES = { en: "English", fr: "Français", sw: "Kiswahili" };
 
@@ -32,7 +32,8 @@ function loadSiteData() {
   const read = (file) => fs.readFileSync(path.join(ROOT, "assets/js", file), "utf8");
   vm.runInContext(`${read("apps.js")}\n;this.APPS = APPS;`, context);
   vm.runInContext(`${read("legal-full.js")}\n;this.LEGAL_FULL = LEGAL_FULL;`, context);
-  return { apps: context.APPS, legalFull: context.LEGAL_FULL };
+  vm.runInContext(`${read("shops.js")}\n${read("reading.js")}`, context);
+  return { apps: context.APPS, legalFull: context.LEGAL_FULL, shopStrip: context.shopStrip, tocHtml: context.tocHtml };
 }
 
 /** Escapes bare ampersands / angle brackets but keeps the curated <a> links. */
@@ -42,23 +43,23 @@ function escapeText(text) {
     .replace(/<(?!\/?a[\s>])/g, "&lt;");
 }
 
-/** Same block rules as legal.html: blank line = paragraph, "•" lines = list. */
+/** Same block rules as assets/js/legal.js: blank line = paragraph, "•" lines = list. */
 function formatContent(text) {
   return text.split("\n\n").map((block) => {
     const lines = block.split("\n").filter((line) => line.trim() !== "");
     const isList = lines.length > 0 && lines.every((line) => line.trim().startsWith("•"));
     if (!isList) return `<p>${escapeText(block).replace(/\n/g, "<br />")}</p>`;
-    const items = lines.map((line) => `<li><span>${escapeText(line.replace(/^\s*•\s*/, ""))}</span></li>`);
+    const items = lines.map((line) => `<li>${escapeText(line.replace(/^\s*•\s*/, ""))}</li>`);
     return `<ul>${items.join("")}</ul>`;
   }).join("\n");
 }
 
 function renderSections(doc) {
-  return doc.sections.map((section) => [
-    '<div class="legal-section">',
+  return doc.sections.map((section, index) => [
+    `<section id="s${index + 1}">`,
     `<h2>${escapeText(section.title[LANG] || section.title.en)}</h2>`,
     formatContent(section.content[LANG] || section.content.en),
-    "</div>",
+    "</section>",
   ].join("\n")).join("\n");
 }
 
@@ -67,7 +68,7 @@ function renderLanguageLinks(app, page, doc) {
   if (langs.length === 0) return "";
   const links = langs.map((lang) =>
     `<a href="../../legal.html?id=${app.id}&amp;page=${page}&amp;lang=${lang}">${LANGUAGE_NAMES[lang] || lang}</a>`);
-  return `<p class="legal-intro">Also available in: ${links.join(" · ")}</p>`;
+  return `<p>Also available in: ${links.join(" · ")}</p>`;
 }
 
 function renderHead(app, page) {
@@ -79,12 +80,11 @@ function renderHead(app, page) {
     `  <title>${escapeText(title)}</title>`,
     `  <meta name="description" content="${escapeText(title)} — ${escapeText(app.tagline)}" />`,
     `  <link rel="canonical" href="${SITE_URL}/apps/${app.id}/${page}.html" />`,
-    '  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />',
+    '  <link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />',
     '  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />',
     '  <link rel="stylesheet" href="../../assets/css/base.css" />',
-    '  <link rel="stylesheet" href="../../assets/css/components.css" />',
-    '  <link rel="stylesheet" href="../../assets/css/legal.css" />',
-    '  <link rel="stylesheet" href="../../assets/css/legal-page.css" />',
+    '  <link rel="stylesheet" href="../../assets/css/shops.css" />',
+    '  <link rel="stylesheet" href="../../assets/css/reading.css" />',
     "</head>",
   ].join("\n");
 }
@@ -92,51 +92,53 @@ function renderHead(app, page) {
 function renderHeader(app) {
   return `  <header class="header">
     <div class="container header__inner">
-      <a href="../../index.html" class="header__logo">
-        <img src="../../assets/img/logo.webp" alt="Sama Apps" class="header__logo-img" />
-        <span>Sama Apps</span>
+      <a href="../../app.html?id=${app.id}" class="header__back">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> <span>Back to ${escapeText(app.name)}</span>
       </a>
       <nav class="header__nav">
-        <a href="../../app.html?id=${app.id}" class="header__link header__link--back">
-          <i class="bi bi-arrow-left"></i> <span>Back to ${escapeText(app.name)}</span>
-        </a>
+        <a href="https://www.samandari.dev/" class="header__site" target="_blank" rel="noopener">samandari.dev</a>
       </nav>
     </div>
   </header>`;
 }
 
-function renderMain(app, page, doc) {
+function renderMain({ app, page, doc, site }) {
   const otherPage = PAGES[page].other;
+  const tocItems = doc.sections.map((section, index) => ({
+    id: `s${index + 1}`,
+    title: escapeText(section.title[LANG] || section.title.en),
+  }));
   return `  <main>
-    <div class="legal-content">
-      <div class="legal-meta">
-        <div class="app-badge"><img src="../../${app.icon}" alt="${app.name}" /><span>${escapeText(app.name)}</span></div><br />
-        <span>Effective date: ${app.legal.effectiveDate}</span>
+    ${site.shopStrip(escapeText(app.name), PAGES[page].title, PAGES[page].hook)}
+    <div class="container reading">
+      ${site.tocHtml(tocItems, false)}
+      <article class="prose prose--legal">
+      <div class="tabs">
+        <a href="${page}.html" class="active" aria-current="page">${PAGES[page].title}</a>
+        <a href="${otherPage}.html">${PAGES[otherPage].title}</a>
       </div>
-      <div class="legal-tabs">
-        <a href="${page}.html" class="legal-tab active">${PAGES[page].title}</a>
-        <a href="${otherPage}.html" class="legal-tab">${PAGES[otherPage].title}</a>
-      </div>
-      <h1>${PAGES[page].title}</h1>
-      <p class="legal-intro">${escapeText(doc.intro[LANG] || doc.intro.en)}</p>
+      <p class="prose__date">Effective date: ${app.legal.effectiveDate}</p>
+      <p>${escapeText(doc.intro[LANG] || doc.intro.en)}</p>
       ${renderLanguageLinks(app, page, doc)}
 ${renderSections(doc)}
+      </article>
     </div>
   </main>`;
 }
 
-function renderPage(app, page, doc) {
+function renderPage(view) {
+  const { app, page } = view;
   const generatedNote = "<!-- Generated by scripts/generate-static-legal.js from assets/js/legal-full.js — do not edit by hand. -->";
   return `<!DOCTYPE html>
 ${generatedNote}
-<html lang="${LANG}" data-theme="dark">
+<html lang="${LANG}" data-theme="light">
 ${renderHead(app, page)}
-<body>
+<body data-shop="${app.id}">
 ${renderHeader(app)}
-${renderMain(app, page, doc)}
+${renderMain(view)}
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__credit">Built by <a href="https://www.samandari.dev/" target="_blank" rel="noopener noreferrer">Samandari</a></p>
+      <p>Made by <a href="https://www.samandari.dev/" target="_blank" rel="noopener">Samandari</a></p>
     </div>
   </footer>
 </body>
@@ -145,15 +147,15 @@ ${renderMain(app, page, doc)}
 }
 
 function main(appIds) {
-  const { apps, legalFull } = loadSiteData();
+  const site = loadSiteData();
   for (const appId of appIds) {
-    const app = apps.find((candidate) => candidate.id === appId);
-    if (!app || !legalFull[appId]) {
+    const app = site.apps.find((candidate) => candidate.id === appId);
+    if (!app || !site.legalFull[appId]) {
       throw new Error(`No APPS entry or LEGAL_FULL text for app id "${appId}"`);
     }
     for (const page of Object.keys(PAGES)) {
       const out = path.join(ROOT, "apps", appId, `${page}.html`);
-      fs.writeFileSync(out, renderPage(app, page, legalFull[appId][page]));
+      fs.writeFileSync(out, renderPage({ app, page, doc: site.legalFull[appId][page], site }));
       process.stdout.write(`wrote ${path.relative(ROOT, out)}\n`);
     }
   }

@@ -23,55 +23,44 @@
 
   const COPY = {
     en: {
-      title: "Store temporarily offline",
-      body: "Sama Apps is under maintenance. Come back soon to browse and download.",
+      title: "Closed for works",
+      body: "We are improving the site. Come back in a moment, your apps still work on your phone.",
       brand: "Sama Apps",
-      pill: "Maintenance",
-      appTitle: "Temporarily offline",
-      appBody: " is under maintenance. Come back soon."
+      note: "Back soon"
     },
     fr: {
-      title: "Store temporairement hors ligne",
-      body: "Sama Apps est en maintenance. Revenez bientôt pour parcourir et télécharger.",
+      title: "Fermé pour travaux",
+      body: "Nous améliorons le site. Revenez dans un moment, vos apps marchent toujours sur votre téléphone.",
       brand: "Sama Apps",
-      pill: "Maintenance",
-      appTitle: "Temporairement hors ligne",
-      appBody: " est en maintenance. Revenez bientôt."
+      note: "Retour bientôt"
     }
   };
 
+  /* Self-contained: this script also runs on pages that do not load shops.css. */
   const GATE_CSS =
-    "#sama-access-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;" +
-    "padding:24px;font-family:Inter,system-ui,sans-serif;color:#e8ecf4;" +
-    "background:radial-gradient(ellipse 80% 60% at 50% 0%,#152038 0%,#0b0f1a 55%)}" +
-    "#sama-access-gate[data-theme=light]{color:#1a1f2e;" +
-    "background:radial-gradient(ellipse 80% 60% at 50% 0%,#e8eefc 0%,#f4f6fb 55%)}" +
-    "#sama-access-gate .gate-card{position:relative;max-width:420px;width:100%;padding:36px 32px 32px;" +
-    "border-radius:20px;border:1px solid #24304a;background:rgba(20,25,37,.92);" +
-    "box-shadow:0 24px 64px rgba(0,0,0,.45),0 0 0 1px rgba(59,130,246,.08);text-align:center;" +
-    "backdrop-filter:blur(12px)}" +
-    "#sama-access-gate[data-theme=light] .gate-card{border-color:#d5dced;background:rgba(255,255,255,.94);" +
-    "box-shadow:0 24px 64px rgba(37,99,235,.1),0 0 0 1px rgba(37,99,235,.06)}" +
-    "#sama-access-gate .gate-mark{display:block;margin:0 auto 18px;width:64px;height:64px;" +
-    "object-fit:contain;background:transparent;box-shadow:none;border:0}" +
-    "#sama-access-gate .gate-mark--store{border-radius:0;width:72px;height:auto;max-height:72px}" +
-    "#sama-access-gate .gate-mark--app{border-radius:16px;object-fit:cover}" +
-    "#sama-access-gate .gate-brand{margin:0 0 14px;font-size:.95rem;font-weight:700;letter-spacing:-.01em}" +
-    "#sama-access-gate .gate-pill{display:inline-flex;align-items:center;gap:7px;margin-bottom:18px;" +
-    "padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;" +
-    "text-transform:uppercase;color:#60a5fa;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.28)}" +
-    "#sama-access-gate[data-theme=light] .gate-pill{color:#2563eb;background:rgba(37,99,235,.08);" +
-    "border-color:rgba(37,99,235,.2)}" +
-    "#sama-access-gate .gate-dot{width:7px;height:7px;border-radius:50%;background:#60a5fa;" +
-    "box-shadow:0 0 0 0 rgba(96,165,250,.55);animation:samaGatePulse 1.6s ease-out infinite}" +
-    "#sama-access-gate h1{font-size:1.45rem;font-weight:800;margin:0 0 10px;line-height:1.25;letter-spacing:-.02em}" +
-    "#sama-access-gate .gate-body{margin:0;font-size:.95rem;line-height:1.6;color:#8892a8}" +
-    "#sama-access-gate[data-theme=light] .gate-body{color:#5c6578}" +
-    "@keyframes samaGatePulse{0%{box-shadow:0 0 0 0 rgba(96,165,250,.55)}70%{box-shadow:0 0 0 8px rgba(96,165,250,0)}100%{box-shadow:0 0 0 0 rgba(96,165,250,0)}}" +
-    "@media (prefers-reduced-motion:reduce){#sama-access-gate .gate-dot{animation:none}}";
+    "#sama-access-gate{position:fixed;inset:0;z-index:99999;overflow:auto;display:flex;justify-content:space-between;" +
+    "align-items:flex-end;gap:48px;padding:0 max(5vw,calc((100vw - 1296px)/2));background:#17479b;color:#fff;" +
+    "border-bottom:26px solid #d5d8db;font-family:Figtree,system-ui,sans-serif}" +
+    "#sama-access-gate[data-theme=dark]{border-color:#2a303a}" +
+    "#sama-access-gate .gate-text{align-self:center;max-width:600px;padding:32px 0}" +
+    "#sama-access-gate .gate-sign{display:inline-block;padding:.38em .56em;border-radius:14px;background:#ffc928;color:#14171c;" +
+    "font:400 clamp(2.4rem,4.5vw,4rem)/1.05 Bungee,Figtree,sans-serif;white-space:nowrap}" +
+    "#sama-access-gate h1{margin:32px 0 16px;font-size:clamp(2.3rem,4vw,3.4rem);font-weight:800;line-height:1.12;letter-spacing:-.03em}" +
+    "#sama-access-gate p{margin:0;font-size:1.2rem;line-height:1.6;color:#d3def2}" +
+    "#sama-access-gate .gate-front{--w:min(600px,42vw);--s:calc(var(--w)/20);flex:none;width:var(--w);display:flex;flex-direction:column;align-items:center}" +
+    "#sama-access-gate .gate-awning{width:100%;height:calc(var(--s)*2.5);" +
+    "background:repeating-linear-gradient(90deg,#ffc928 0 var(--s),#fff var(--s) calc(var(--s)*2))}" +
+    "#sama-access-gate .gate-shutter{width:94%;height:min(470px,60vh);display:flex;justify-content:center;align-items:flex-start;" +
+    "padding-top:120px;border-bottom:18px solid #7c848e;background:repeating-linear-gradient(#b4bac2 0 20px,#c9ced4 20px 40px)}" +
+    "#sama-access-gate .gate-note{padding:12px 18px;border-radius:8px;background:#fff;color:#14171c;font-size:1.3rem;font-weight:700}" +
+    "@media(max-width:860px){#sama-access-gate{flex-direction:column;align-items:center;justify-content:space-between;gap:0}" +
+    "#sama-access-gate .gate-text{align-self:stretch}#sama-access-gate .gate-front{--w:min(600px,90vw);--s:calc(var(--w)/14)}" +
+    "#sama-access-gate .gate-shutter{height:300px;padding-top:90px}}";
 
   const html = document.documentElement;
   html.classList.add("sama-gate-checking");
+  // Set before the first paint, so a page never flashes in the other theme.
+  if (html.hasAttribute("data-theme")) html.setAttribute("data-theme", resolveTheme());
 
   function resolveAsset(relFromJsDir) {
     try {
@@ -100,26 +89,12 @@
   function resolveGateContext(lang) {
     const base = COPY[lang] || COPY.en;
     const appId = detectAppId();
-    if (appId) {
-      const name = APP_META[appId].name;
-      return {
-        brand: name,
-        title: base.appTitle,
-        body: name + base.appBody,
-        pill: base.pill,
-        iconSrc: resolveAsset("../apps/" + appId + "/icon.webp"),
-        favSrc: resolveAsset("../apps/" + appId + "/icon.webp"),
-        markClass: "gate-mark gate-mark--app"
-      };
-    }
     return {
-      brand: base.brand,
+      brand: appId ? APP_META[appId].name : base.brand,
       title: base.title,
       body: base.body,
-      pill: base.pill,
-      iconSrc: resolveAsset("../img/logo.png"),
-      favSrc: resolveAsset("../img/logo.png"),
-      markClass: "gate-mark gate-mark--store"
+      note: base.note,
+      favSrc: resolveAsset(appId ? "../apps/" + appId + "/icon.webp" : "../img/logo-mark.webp")
     };
   }
 
@@ -165,6 +140,10 @@
     return readStorage(LANG_KEY) === "fr" ? "fr" : "en";
   }
 
+  function resolveTheme() {
+    return readStorage(THEME_KEY) === "dark" ? "dark" : "light";
+  }
+
   function isSiteAllowed(data) {
     if (!data || typeof data !== "object") return true;
     if (data.enabled === false) return false;
@@ -180,41 +159,18 @@
 
   function buildOfflineMarkup(ctx) {
     return (
-      "<style>" +
-      GATE_CSS +
-      "</style>" +
-      '<div class="gate-card">' +
-      '<img class="' +
-      ctx.markClass +
-      '" src="' +
-      ctx.iconSrc +
-      '" width="64" height="64" alt="">' +
-      '<p class="gate-brand">' +
-      ctx.brand +
-      "</p>" +
-      '<span class="gate-pill"><span class="gate-dot" aria-hidden="true"></span>' +
-      ctx.pill +
-      "</span>" +
-      '<h1 id="sama-gate-title">' +
-      ctx.title +
-      "</h1>" +
-      '<p class="gate-body">' +
-      ctx.body +
-      "</p></div>"
+      "<style>" + GATE_CSS + "</style>" +
+      '<div class="gate-text"><span class="gate-sign">' + ctx.brand + "</span>" +
+      '<h1 id="sama-gate-title">' + ctx.title + "</h1><p>" + ctx.body + "</p></div>" +
+      '<div class="gate-front" aria-hidden="true"><div class="gate-awning"></div>' +
+      '<div class="gate-shutter"><span class="gate-note">' + ctx.note + "</span></div></div>"
     );
   }
 
-  function attachGate(root, fallbackIcon) {
+  function attachGate(root) {
     if (document.getElementById("sama-access-gate")) return;
     document.body.appendChild(root);
     document.body.style.overflow = "hidden";
-    const img = root.querySelector(".gate-mark");
-    if (img && fallbackIcon) {
-      img.addEventListener("error", function onIconError() {
-        img.removeEventListener("error", onIconError);
-        img.src = fallbackIcon;
-      });
-    }
   }
 
   function mountOfflineUi() {
@@ -222,18 +178,16 @@
     html.classList.add("sama-gate-blocked");
     const ctx = resolveGateContext(resolveLang());
     applyProjectFavicon();
-    const theme = readStorage(THEME_KEY) === "light" ? "light" : "dark";
     const root = document.createElement("div");
     root.id = "sama-access-gate";
     root.setAttribute("role", "alertdialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "sama-gate-title");
-    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-theme", resolveTheme());
     root.innerHTML = buildOfflineMarkup(ctx);
-    const fallback = resolveAsset("../img/logo.png");
-    if (document.body) attachGate(root, fallback);
+    if (document.body) attachGate(root);
     else document.addEventListener("DOMContentLoaded", function () {
-      attachGate(root, fallback);
+      attachGate(root);
     });
   }
 

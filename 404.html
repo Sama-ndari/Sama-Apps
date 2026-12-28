@@ -1,19 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
   <script src="assets/js/access-gate.js"></script>
 <meta charset="utf-8" />
-  <script>
-    (function () {
-      try {
-        var theme = localStorage.getItem("sama-theme");
-        if (theme === "light" || theme === "dark") {
-          document.documentElement.setAttribute("data-theme", theme);
-        }
-      } catch (error) {}
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found • Sama Apps</title>
   <meta name="description" content="The page you're looking for doesn't exist." />
@@ -21,91 +11,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="/assets/css/base.css" />
-  <style>
-    .error-page {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 60vh;
-      text-align: center;
-      padding: 2rem;
-    }
-    .error-page__code {
-      font-size: clamp(5rem, 15vw, 10rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1;
-    }
-    .error-page__title {
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin: .5rem 0 1rem;
-      color: var(--text);
-    }
-    .error-page__desc {
-      color: var(--text-muted);
-      max-width: 420px;
-      margin-bottom: 2rem;
-    }
-    .error-page__btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .75rem 1.5rem;
-      background: var(--accent);
-      color: #fff;
-      border-radius: var(--radius);
-      text-decoration: none;
-      font-weight: 600;
-      transition: background .2s;
-    }
-    .error-page__btn:hover { background: var(--accent-hover); }
-  </style>
+  <link rel="stylesheet" href="/assets/css/shops.css" />
 </head>
-<body>
+<body data-shop="none">
   <header class="header">
     <div class="container header__inner">
-      <a href="/" class="header__logo">
-        <img src="/assets/img/logo.webp" alt="Sama Apps" class="header__logo-img" />
+      <a href="/" class="header__home">
+        <img src="/assets/img/logo-mark.webp" alt="" width="40" height="40" />
         <span>Sama Apps</span>
       </a>
+      <nav class="header__nav">
+        <a href="https://www.samandari.dev/" class="header__site" target="_blank" rel="noopener">samandari.dev</a>
+        <button class="header__toggle" id="langToggle" type="button">EN</button>
+        <button class="header__toggle" id="themeToggle" type="button"><i class="bi bi-moon"></i></button>
+      </nav>
     </div>
   </header>
 
-  <main class="error-page">
-    <div class="error-page__code">404</div>
-    <h1 class="error-page__title" id="errorTitle">Page not found</h1>
-    <p class="error-page__desc" id="errorDesc">The page you're looking for doesn't exist or has been moved.</p>
-    <a href="/" class="error-page__btn" id="errorBtn">
-      <i class="bi bi-house"></i>
-      <span>Back to Home</span>
-    </a>
-  </main>
+  <main id="notFound"></main>
 
-  <script>
-    (function() {
-      var lang = "en";
-      try {
-        var stored = localStorage.getItem("sama-lang");
-        if (stored === "fr") lang = "fr";
-        else if ((navigator.language || "").slice(0, 2) === "fr") lang = "fr";
-      } catch (e) {
-        if ((navigator.language || "").slice(0, 2) === "fr") lang = "fr";
-      }
-      if (lang === "fr") {
-        document.getElementById("errorTitle").textContent = "Page introuvable";
-        document.getElementById("errorDesc").textContent = "La page que vous cherchez n'existe pas ou a \u00e9t\u00e9 d\u00e9plac\u00e9e.";
-        document.getElementById("errorBtn").querySelector("span").textContent = "Retour \u00e0 l'accueil";
-      }
-      setTimeout(function() { window.location.href = "/"; }, 8000);
-    })();
-  </script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/shops.js"></script>
+  <script src="/assets/js/not-found.js"></script>
 </body>
 </html>

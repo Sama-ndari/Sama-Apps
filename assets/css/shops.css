@@ -1,0 +1,171 @@
+/* The street of shops: colours of each shop, then the parts they are built from. */
+
+/* ========== PAINT ========== */
+[data-shop="esama"] {
+  --wall: #17703f; --wall-text: #fff; --wall-sub: #d6ebdd;
+  --sign: #ffc928; --sign-text: #0f3d24; --awning: #ffc928; --facade: 610px;
+}
+[data-shop="velora"] {
+  --wall: #153e5c; --wall-text: #fff; --wall-sub: #cfe0ec;
+  --sign: #eda850; --sign-text: #0e2a40; --awning: #eda850; --facade: 680px;
+}
+[data-shop="fabwash"] {
+  --wall: #8ccbf0; --wall-text: #14171c; --wall-sub: #1e3a56;
+  --sign: #17479b; --sign-text: #fff; --awning: #17479b; --facade: 570px;
+}
+[data-shop="notifspy"] {
+  --wall: #5a4a86; --wall-text: #fff; --wall-sub: #ddd6ef;
+  --sign: #f3f0fa; --sign-text: #33275a; --awning: #b8a8e2; --facade: 640px;
+}
+[data-shop="none"] {
+  --wall: #ffc928; --wall-text: #14171c; --wall-sub: #3b3410;
+  --sign: #14171c; --sign-text: #ffc928; --awning: #14171c;
+}
+
+/* The header of a shop page is painted on its wall. */
+body[data-shop] .header { background: var(--wall); color: var(--wall-text); }
+
+/* ========== SIGN ========== */
+.sign {
+  display: inline-block;
+  padding: 0.45em 0.65em;
+  border-radius: 10px;
+  background: var(--sign);
+  color: var(--sign-text);
+  font-family: "Bungee", "Figtree", sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.sign--small { font-size: 1.5rem; border-radius: 7px; }
+.sign--large { font-size: clamp(2.6rem, 5.4vw, 4.9rem); padding: 0.31em 0.44em; border-radius: 14px; }
+.sign--tilted { font-size: clamp(5rem, 8.3vw, 7.5rem); padding: 0.2em 0.3em; border-radius: 16px; transform: rotate(-3deg); }
+
+/* ========== AWNING ========== */
+/* --stripe: width of one stripe. The mask rounds the end of each one. */
+.awning {
+  --stripe: calc(var(--front) / 12);
+  display: block;
+  flex: none;
+  width: 100%;
+  height: calc(var(--stripe) * 2.55);
+  background: repeating-linear-gradient(90deg, var(--awning) 0 var(--stripe), #fff var(--stripe) calc(var(--stripe) * 2));
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--stripe) / 2 + 1px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--stripe) / 2 - 0.5px), transparent calc(var(--stripe) / 2)) bottom left / var(--stripe) calc(var(--stripe) / 2) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--stripe) / 2 + 1px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--stripe) / 2 - 0.5px), transparent calc(var(--stripe) / 2)) bottom left / var(--stripe) calc(var(--stripe) / 2) repeat-x;
+}
+
+.awning--wide { --stripe: 36px; height: 46px; }
+
+/* ========== FRONT: awning + what stands under it ========== */
+.front {
+  --front: 288px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--front);
+  max-width: 100%;
+}
+
+.front__doors {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 0;
+}
+
+/* ========== DOOR: a phone ========== */
+.door {
+  flex: 0 1 226px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 10px 10px 0;
+  border-radius: 34px 34px 0 0;
+  background: #0a0c0f;
+}
+
+.door img { width: 100%; height: auto; border-radius: 24px 24px 0 0; }
+
+/* ========== SHUTTER ========== */
+.shutter {
+  position: relative;
+  display: flex;
+  flex: 0 1 94%;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: clamp(80px, 12%, 150px);
+  border-bottom: 18px solid #7c848e;
+  background: repeating-linear-gradient(#b4bac2 0 20px, #c9ced4 20px 40px);
+}
+
+.shutter__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: #14171c;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pavement { height: 26px; background: var(--pavement); }
+
+/* ========== STRIP: top of the guide and legal pages ========== */
+.strip { background: var(--wall); color: var(--wall-text); overflow: hidden; }
+
+.strip__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 14px;
+  padding-bottom: 42px;
+}
+
+.strip h1 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); letter-spacing: -0.03em; }
+.strip p { max-width: 60ch; font-size: 1.15rem; color: var(--wall-sub); }
+
+/* ========== CLOSED SHOP: page or app not found ========== */
+body[data-shop="none"] main { background: var(--wall); display: flex; flex-direction: column; }
+.closed { flex: 1; display: flex; color: var(--wall-text); }
+
+.closed__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 48px;
+  min-height: 560px;
+}
+
+.closed__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  gap: 20px;
+  max-width: 600px;
+  padding: 24px 0 60px;
+}
+
+.closed h1 { padding-top: 16px; font-size: clamp(2.3rem, 4vw, 3.4rem); letter-spacing: -0.03em; }
+.closed p { font-size: 1.2rem; color: var(--wall-sub); }
+.closed .btn { background: #14171c; color: #fff; }
+.closed .front { --front: min(600px, 42vw); padding-top: 32px; }
+.closed .awning { --stripe: calc(var(--front) / 20); }
+.closed .shutter__note { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+
+@media (max-width: 860px) {
+  .closed__inner { flex-direction: column; align-items: center; gap: 0; }
+  .closed__text { align-self: stretch; padding: 14px 0 44px; }
+  .closed .front { --front: min(600px, 90vw); padding-top: 0; flex: 1; min-height: 360px; }
+  .closed .awning { --stripe: calc(var(--front) / 14); }
+}

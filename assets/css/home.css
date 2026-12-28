@@ -1,0 +1,149 @@
+/* ========== INTRO ========== */
+.intro { padding-top: 30px; padding-bottom: 28px; }
+
+.intro h1 {
+  max-width: 24ch;
+  font-size: clamp(2.6rem, 4.9vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.intro p { padding-top: 14px; font-size: clamp(1.1rem, 1.6vw, 1.25rem); color: var(--text-muted); }
+
+/* ========== SEARCH + FILTERS ========== */
+.finder { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding-bottom: 46px; }
+
+.finder__search { position: relative; flex: 0 1 380px; }
+.finder__search i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.finder__search input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 48px;
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.finder__search input::placeholder { color: var(--text-muted); opacity: 1; }
+
+.finder__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.finder__filters button {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.finder__filters button:hover { border-color: var(--text); }
+.finder__filters [aria-pressed="true"] { border-color: var(--action); background: var(--action); color: var(--action-text); }
+
+/* ========== STREET ========== */
+/* Each shop spans two rows: facades stand on the same pavement, texts start below it. */
+.street {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: 88px;
+}
+
+.shop {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Sizes inside follow the width of the facade (cqw). It cannot sit on .shop: containment breaks subgrid. */
+.shop__facade {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: end;
+  height: var(--facade);
+  border-top: 16px solid var(--awning);
+  background: var(--wall);
+  background-clip: padding-box;
+}
+
+/* Drawn below each facade, so the pavement runs along the whole street. */
+.shop__facade::after {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  height: 26px;
+  background: var(--pavement);
+}
+
+.shop__name { padding: 46px 0; font-size: min(2.35rem, 11.5cqw); }
+.shop__name .sign {
+  width: min(296px, 86cqw);
+  padding: 0.5em 0;
+  text-align: center;
+  transition: transform 0.25s ease-out;
+}
+.shop:hover .sign,
+.shop:focus-visible .sign { transform: rotate(-2deg); }
+
+.shop .front { --front: min(288px, 84cqw); flex: 1; min-height: 0; }
+.shop:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+
+.shop__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 26px 28px 0;
+  font-size: 1rem;
+}
+
+.shop__step strong { font-size: 1.3rem; line-height: 1.3; }
+.shop__desc { color: var(--text-muted); }
+.shop__offer { font-weight: 600; font-size: 0.94rem; padding-bottom: 6px; }
+.shop__step .btn { margin-top: auto; }
+
+/* Nothing built here: only the pavement, level with the shops next to it. */
+.lot { align-self: end; height: 26px; background: var(--pavement); }
+
+.street-empty { padding-bottom: 120px; font-size: 1.3rem; font-weight: 600; }
+.street:empty { padding: 0; }
+
+/* ========== FACTS ========== */
+.facts { background: var(--sun); color: var(--ink); }
+
+.facts__inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 56px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.fact i { font-size: 1.9rem; line-height: 1; }
+.fact h2 { padding: 12px 0 8px; font-size: 1.45rem; letter-spacing: -0.01em; }
+.fact p { color: #3b3410; }
+
+@media (max-width: 1080px) {
+  .street { grid-template-columns: repeat(2, 1fr); padding-bottom: 24px; }
+  .shop__step { padding-bottom: 56px; }
+  .lot { display: none; }
+  .shop:nth-child(odd) + .lot { display: block; }
+}
+
+@media (max-width: 760px) {
+  .facts__inner { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; }
+}
+
+@media (max-width: 600px) {
+  .finder { padding-bottom: 38px; }
+  .finder__search { flex-basis: 100%; }
+  .finder__filters button { min-height: 46px; padding: 0 14px; }
+  .street .lot { display: none; }
+  .street { grid-template-columns: 1fr; padding-bottom: 0; }
+  .shop__facade { height: auto; }
+  .shop__name { padding: 26px 0; }
+  .shop .front { flex: none; height: 366px; }
+  .shop__step { padding: 24px 20px 52px; }
+}

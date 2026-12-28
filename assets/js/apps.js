@@ -14,115 +14,16 @@ const REMOTE_CONFIGS = [
 
 const APPS = [
   {
-    id: "fabwash",
-    name: "FabWash",
-    tagline: "Carwash Management System",
-    tagline_fr: "Système de Gestion de Carwash",
-    developer: "Samandari",
-    category: "Business",
-    hasGuide: true,
-    version: "1.0.0",
-    languages: ["Français", "English"],
-    icon: appAsset("fabwash", "icon.webp"),
-    screenshots: [
-      appAsset("fabwash", "screenshots/fabwash-login.webp"),
-      appAsset("fabwash", "screenshots/fabwash-dashboard.webp"),
-      appAsset("fabwash", "screenshots/fabwash-vehicle-list.webp"),
-      appAsset("fabwash", "screenshots/fabwash-registration.webp"),
-      appAsset("fabwash", "screenshots/fabwash-invoice.webp"),
-      appAsset("fabwash", "screenshots/fabwash-expenses.webp"),
-      appAsset("fabwash", "screenshots/fabwash-employees.webp"),
-      appAsset("fabwash", "screenshots/fabwash-reports.webp"),
-      appAsset("fabwash", "screenshots/fabwash-loyalty.webp"),
-      appAsset("fabwash", "screenshots/fabwash-client-detail.webp"),
-      appAsset("fabwash", "screenshots/fabwash-settings.webp")
-    ],
-    videos: [],
-    downloadUrl: "mailto:cezaremardini10@gmail.com?subject=FabWash",
-    downloadSource: "contact",
-    shortDesc: "Digital management system for carwash businesses: vehicle registration, invoices, expense tracking, salary calculation, loyalty program and cloud sync.",
-    shortDesc_fr: "Système de gestion digital pour carwash : enregistrement véhicules, factures, suivi dépenses, calcul salaires, programme fidélité et synchronisation cloud.",
-    description: "FabWash is a complete management app built for carwash businesses in Burundi and East Africa. Register vehicles in a 4-step flow, generate PDF invoices instantly, track daily expenses, auto-calculate washer salaries based on commissions, and reward loyal customers with a built-in loyalty program. The app works offline-first with Hive local storage and syncs to Firebase Firestore when online. Admin and cashier roles with PIN authentication keep operations secure. Configurable service types and salary percentages adapt to any carwash setup.",
-    description_fr: "FabWash est une application complète de gestion pour les carwash au Burundi et en Afrique de l'Est. Enregistrez les véhicules en 4 étapes, générez des factures PDF instantanément, suivez les dépenses quotidiennes, calculez automatiquement les salaires des laveurs basés sur les commissions, et récompensez les clients fidèles avec un programme de fidélité intégré. L'app fonctionne hors ligne avec Hive et se synchronise sur Firebase Firestore quand le réseau est disponible. Les rôles admin et caissier avec authentification PIN sécurisent les opérations. Types de service et pourcentages de salaire sont configurables pour s'adapter à tout carwash.",
-    features: [
-      "4-step vehicle registration: plate number (auto-suggest loyalty), vehicle type, wash type with instant pricing, washer assignment",
-      "PDF invoice generation with company logo, thermal POS receipt format for Bluetooth printers",
-      "Daily expense tracking with categories: ration, washer salary, cashier salary, infrastructure, other",
-      "Auto salary calculation: each washer earns a configurable percentage (default 30%) of their daily revenue",
-      "Loyalty program: free wash after every 10 visits (configurable), tracked automatically by plate number",
-      "Daily reports: total vehicles, revenue, expenses, salaries, net amount, per-washer breakdown, shareable via WhatsApp",
-      "Cloud sync via Firebase Firestore with offline-first Hive storage, sync indicator in app bar",
-      "Admin dashboard with configurable pricing grid, salary percentages, and loyalty thresholds",
-      "Bilingual interface (French / English) with locale-aware formatting and cashier language selection"
-    ],
-    features_fr: [
-      "Enregistrement véhicule en 4 étapes : plaque (auto-suggestion fidélité), type véhicule, type lavage avec prix, affectation laveur",
-      "Génération de factures PDF avec logo, format reçu thermique POS pour imprimantes Bluetooth",
-      "Suivi des dépenses quotidiennes par catégorie : ration, salaire laveur, salaire caissier, infrastructure, autre",
-      "Calcul automatique des salaires : chaque laveur gagne un pourcentage configurable (défaut 30%) de son revenu quotidien",
-      "Programme fidélité : lavage gratuit tous les 10 passages (configurable), suivi automatique par plaque",
-      "Rapports quotidiens : total véhicules, revenus, dépenses, salaires, montant net, détail par laveur, partageable via WhatsApp",
-      "Synchronisation cloud via Firebase Firestore avec stockage local Hive hors ligne, indicateur de sync dans la barre",
-      "Dashboard admin avec grille de prix configurable, pourcentages de salaire et seuils de fidélité",
-      "Interface bilingue (Français / Anglais) avec formatage adapté à la locale et sélection de langue caissier"
-    ],
-    legal: {
-      developer: "Samandari",
-      email: "cezaremardini10@gmail.com",
-      effectiveDate: "2026-04-25",
-      dataLocal: [
-        "Vehicle registration records (plate number, type, wash type, date)",
-        "Employee information (name, PIN hash, role)",
-        "Invoice and expense records",
-        "Client loyalty tracking data",
-        "App configuration and preferences"
-      ],
-      dataLocal_fr: [
-        "Registres d'enregistrement des véhicules (plaque, type, type de lavage, date)",
-        "Informations des employés (nom, hash PIN, rôle)",
-        "Registres de factures et de dépenses",
-        "Données de suivi de fidélité clients",
-        "Configuration et préférences de l'application"
-      ],
-      dataCloud: [
-        "All local data synced to Firebase Firestore (with automatic sync when online)"
-      ],
-      dataCloud_fr: [
-        "Toutes les données locales synchronisées sur Firebase Firestore (synchronisation automatique en ligne)"
-      ],
-      thirdParty: [
-        { name: "Firebase Firestore", purpose: "Cloud sync and backup", purpose_fr: "Synchronisation cloud et sauvegarde" },
-        { name: "Firebase Auth", purpose: "Project authentication", purpose_fr: "Authentification du projet" }
-      ],
-      noAnalytics: true,
-      noAds: true,
-      country: "Burundi",
-      privacyExtra: [
-        { title: "PIN Authentication", title_fr: "Authentification par PIN",
-          desc: "FabWash uses PIN codes for admin and cashier login. PINs are hashed using SHA-256 before storage. The admin PIN is stored in the app configuration, not transmitted externally.",
-          desc_fr: "FabWash utilise des codes PIN pour la connexion admin et caissier. Les PIN sont hachés en SHA-256 avant stockage. Le PIN admin est stocké dans la configuration de l'app, non transmis à l'extérieur." },
-        { title: "Cloud Sync", title_fr: "Synchronisation cloud",
-          desc: "When online, FabWash automatically syncs data to Firebase Firestore. You can also manually push or pull data from Settings. All transfers are encrypted via HTTPS.",
-          desc_fr: "Lorsqu'il est en ligne, FabWash synchronise automatiquement les données sur Firebase Firestore. Vous pouvez aussi pousser ou tirer les données manuellement depuis les Paramètres. Tous les transferts sont chiffrés via HTTPS." },
-        { title: "Backup & Restore", title_fr: "Sauvegarde et restauration",
-          desc: "FabWash supports local JSON backup and restore as a fallback. Backup files are stored on your device at a location you choose.",
-          desc_fr: "FabWash supporte la sauvegarde et restauration locale en JSON comme solution de secours. Les fichiers de sauvegarde sont stockés sur votre appareil à l'emplacement de votre choix." }
-      ],
-      termsExtra: [
-        { title: "Cloud Sync", title_fr: "Synchronisation cloud",
-          desc: "Cloud sync stores your carwash data on Firebase Firestore. You are responsible for securing access to the Firebase project. FabWash is not liable for data loss due to Firebase service issues.",
-          desc_fr: "La synchronisation cloud stocke vos données de carwash sur Firebase Firestore. Vous êtes responsable de la sécurisation de l'accès au projet Firebase. FabWash n'est pas responsable de la perte de données due à des problèmes de service Firebase." },
-        { title: "Business Data", title_fr: "Données commerciales",
-          desc: "All business data (vehicles, invoices, expenses, salaries) entered into FabWash remains your property. We do not access, sell, or share this data.",
-          desc_fr: "Toutes les données commerciales (véhicules, factures, dépenses, salaires) saisies dans FabWash restent votre propriété. Nous n'accédons pas, ne vendons pas et ne partageons pas ces données." }
-      ]
-    }
-  },
-  {
     id: "esama",
     name: "E-Sama",
     tagline: "Trilingual Business Management & POS",
     tagline_fr: "Gestion Business Trilingue & POS",
+    hook: "Run your shop from your phone",
+    hook_fr: "Tenez votre commerce depuis le téléphone",
+    offer: "License, 1-week free trial",
+    offer_fr: "Licence, 1 semaine d’essai gratuit",
+    door: appAsset("esama", "screenshots/esama-pos.webp"),
+    doors: [appAsset("esama", "screenshots/esama-dashboard.webp"), appAsset("esama", "screenshots/esama-pos.webp"), appAsset("esama", "screenshots/esama-reports.webp")],
     developer: "Samandari",
     category: "Business",
     // Off the store grid while unpublished on Play Store; its detail, guide and
@@ -186,33 +87,27 @@ const APPS = [
     ],
     downloadUrl: "https://play.google.com/store/apps/details?id=dev.samandari.esama",
     downloadSource: "playstore",
-    trialBadge: "1 week FREE trial",
-    trialBadge_fr: "1 semaine d\u2019essai GRATUIT",
-    shortDesc: "Trilingual app (FR/EN/SW) for all your business types: shop, pharmacy, bar, restaurant, rental and more. Works fully offline.",
-    shortDesc_fr: "Application trilingue (FR/EN/SW) pour tous vos business : boutique, pharmacie, bar, resto, location et plus. Fonctionne hors ligne.",
-    description: "E-Sama is a trilingual (French, English, Kiswahili) business management app built for merchants in Burundi and East Africa. Whether you run a boutique, alimentation, pharmacy, depot, bar, restaurant, snack, or a rental business (equipment, events, sounds), E-Sama handles it all from your phone. The app works completely offline with no internet needed and lets you track sales, expenses, clients, stock, and profits in real time. Cloud backup to Google Drive keeps your data safe across devices. New users get a free 1-week trial.",
-    description_fr: "E-Sama est une application trilingue (Fran\u00e7ais, Anglais, Kiswahili) de gestion pour les commer\u00e7ants au Burundi et en Afrique de l'Est. Que vous g\u00e9riez une boutique, alimentation, pharmacie, d\u00e9p\u00f4t, cabaret, bar, restaurant, snack ou une activit\u00e9 de location (imvutano, \u00e9v\u00e9nements, sons), E-Sama g\u00e8re tout depuis votre t\u00e9l\u00e9phone. L'app fonctionne enti\u00e8rement hors ligne sans internet n\u00e9cessaire et vous permet de suivre ventes, d\u00e9penses, clients, stock et profits en temps r\u00e9el. La sauvegarde cloud sur Google Drive prot\u00e8ge vos donn\u00e9es. Les nouveaux utilisateurs b\u00e9n\u00e9ficient d\u2019un essai gratuit d\u2019une semaine.",
+    trialBadge: "1 week",
+    trialBadge_fr: "1 semaine",
+    shortDesc: "Sales, stock, customer debts and profit, in three languages.",
+    shortDesc_fr: "Ventes, stock, dettes des clients et bénéfices, en trois langues.",
+    description: "Shop, pharmacy, depot, bar, restaurant or rental business: E-Sama tracks sales, expenses, stock and profit in real time. Everything works without internet, and Google Drive backup protects your data.",
+    description_fr: "Boutique, pharmacie, dépôt, bar, restaurant ou location de matériel : E-Sama suit les ventes, les dépenses, le stock et le bénéfice en temps réel. Tout marche sans internet, et la sauvegarde Google Drive protège vos données.",
     features: [
-      "Boutique, Alimentation, Pharmacy, Depot or Bar, Restaurant, Snack or Rental: equipment, events, sounds",
-      "Track stock entries and exits by QR code scan, manage multiple price tiers (retail, wholesale, purchase)",
-      "Record sales with invoices, track expenses, and see your net profit instantly",
-      "Multi-payment: Cash, Mobile Money, Credit, and split payments in one transaction",
-      "Manage client debts with WhatsApp reminders and a built-in loyalty points program",
-      "Multi-store support: manage several boutiques from a single device",
-      "Cloud backup to Google Drive and local backup so you can restore your data anytime",
-      "Works fully offline \ud83d\udcf4 No internet required, all data stays encrypted on your phone",
-      "Auto-reports: sales summary, inventory valuation, break-even tracking exported to PDF"
+      { title: "Sell", text: "Cash, mobile money, credit or split payment, with an invoice." },
+      { title: "Track stock", text: "Scan items in and out, with retail, wholesale and purchase prices." },
+      { title: "Collect debts", text: "WhatsApp reminders and a loyalty program." },
+      { title: "Run several stores", text: "All your points of sale in one phone." },
+      { title: "Read your numbers", text: "Sales, stock value and break-even, exported as PDF." },
+      { title: "Work without internet", text: "Data stays encrypted on the phone." }
     ],
     features_fr: [
-      "Boutique, Alimentation, Pharmacie, D\u00e9p\u00f4t ou Bar, Cabaret, Resto, Snack ou Location : imvutano, \u00e9v\u00e9nements, sons",
-      "Suivez les entr\u00e9es et sorties de stock par scan QR code, g\u00e9rez plusieurs niveaux de prix (d\u00e9tail, gros, achat)",
-      "Enregistrez les ventes avec factures, suivez les d\u00e9penses et visualisez votre b\u00e9n\u00e9fice net instantan\u00e9ment",
-      "Multi-paiement : Cash, Mobile Money, Cr\u00e9dit et paiement fractionn\u00e9 en une transaction",
-      "G\u00e9rez les dettes clients avec rappels WhatsApp et programme de fid\u00e9lit\u00e9 int\u00e9gr\u00e9",
-      "Multi-boutiques : g\u00e9rez plusieurs magasins depuis un seul t\u00e9l\u00e9phone",
-      "Sauvegarde cloud sur Google Drive et sauvegarde locale pour restaurer vos donn\u00e9es \u00e0 tout moment",
-      "Fonctionne enti\u00e8rement hors ligne \ud83d\udcf4 Pas d\u2019internet n\u00e9cessaire, donn\u00e9es chiffr\u00e9es sur votre t\u00e9l\u00e9phone",
-      "Rapports automatiques : r\u00e9sum\u00e9 des ventes, valorisation stock, point mort export\u00e9s en PDF"
+      { title: "Vendre", text: "Cash, mobile money, crédit ou paiement partagé, avec facture." },
+      { title: "Suivre le stock", text: "Entrées et sorties par scan, prix détail, gros et achat." },
+      { title: "Récupérer les dettes", text: "Rappels WhatsApp et programme de fidélité." },
+      { title: "Gérer plusieurs magasins", text: "Tous vos points de vente dans un seul téléphone." },
+      { title: "Lire ses chiffres", text: "Ventes, valeur du stock et point mort, exportés en PDF." },
+      { title: "Travailler sans internet", text: "Les données restent chiffrées sur le téléphone." }
     ],
     tiers: [
       { name: "Standard", desc: "1 store, basic POS and inventory", desc_fr: "1 magasin, POS et inventaire de base" },
@@ -313,6 +208,12 @@ const APPS = [
     name: "Velora",
     tagline: "Productivity & Wellness",
     tagline_fr: "Productivit\u00e9 & Bien-\u00eatre",
+    hook: "Your days, your habits, your money",
+    hook_fr: "Vos journées, vos habitudes, votre argent",
+    offer: "Free",
+    offer_fr: "Gratuite",
+    door: appAsset("velora", "screenshots/velora-dashboard.webp"),
+    doors: [appAsset("velora", "screenshots/velora-habits.webp"), appAsset("velora", "screenshots/velora-dashboard.webp"), appAsset("velora", "screenshots/velora-expenses.webp")],
     developer: "Samandari",
     category: "Productivity",
     price: "free",
@@ -351,29 +252,25 @@ const APPS = [
     ],
     downloadUrl: "https://play.google.com/store/apps/details?id=dev.samandari.velora",
     downloadSource: "playstore",
-    shortDesc: "A personal productivity app with habit tracking, goals, smart alarms, expense management, and AI features.",
-    shortDesc_fr: "Une app de productivit\u00e9 avec suivi d'habitudes, objectifs, alarmes intelligentes, gestion de d\u00e9penses et fonctions IA.",
-    description: "Velora is a personal productivity and wellness app that helps you build better habits, manage your goals, and stay organized. It works entirely offline and includes smart alarms, expense tracking, a debt manager, and an AI-powered assistant. Back up your entire data to Google Drive with one tap and restore it on a new device in seconds. Currently free to download and use.",
-    description_fr: "Velora est une application de productivit\u00e9 et bien-\u00eatre qui vous aide \u00e0 construire de meilleures habitudes, g\u00e9rer vos objectifs et rester organis\u00e9. Elle fonctionne enti\u00e8rement hors ligne et inclut des alarmes intelligentes, un suivi de d\u00e9penses, un gestionnaire de dettes et un assistant IA. Sauvegardez toutes vos donn\u00e9es sur Google Drive en un tap et restaurez-les sur un nouvel appareil en quelques secondes. Actuellement gratuite \u00e0 t\u00e9l\u00e9charger et \u00e0 utiliser.",
+    shortDesc: "Tasks, habits, goals and spending in one place.",
+    shortDesc_fr: "Tâches, habitudes, objectifs et dépenses au même endroit.",
+    description: "Velora helps you keep your habits, move forward on your goals and know where your money goes. It works without internet, with alarms, debt tracking and an AI assistant. Everything restores in one tap on a new phone.",
+    description_fr: "Velora vous aide à tenir vos habitudes, avancer sur vos objectifs et savoir où part votre argent. Elle marche sans internet, avec des alarmes, un suivi des dettes et un assistant IA. Tout se restaure en un tap sur un nouveau téléphone.",
     features: [
-      "Track daily, weekly, and monthly habits with streaks, a calendar heatmap, and detailed statistics",
-      "Create goals with milestones, track your progress, and visualize completion over time",
-      "Set smart alarms that work in the background with snooze and custom sounds, even when the app is closed",
-      "Log and categorize your expenses, track spending patterns, and keep an eye on your budgets",
-      "Access an AI Hub with a voice assistant, life coach, creative muse, and dynamic challenges",
-      "Keep track of who owes you and who you owe, with clear payment status tracking",
-      "Cloud backup to Google Drive: back up and restore all your data with one tap, even on a new phone",
-      "Works completely offline, your data stays private and encrypted on your device"
+      { title: "Keep your habits", text: "Daily, weekly or monthly, with streaks and statistics." },
+      { title: "Move forward on goals", text: "Clear milestones and visible progress." },
+      { title: "Wake up on time", text: "Alarms that ring even when the app is closed." },
+      { title: "Watch your budget", text: "Spending by category, trends and monthly limits." },
+      { title: "Track debts", text: "Who owes you, who you owe, and what is paid." },
+      { title: "Ask the AI", text: "A voice assistant, a coach and challenges." }
     ],
     features_fr: [
-      "Suivez vos habitudes quotidiennes, hebdomadaires et mensuelles avec s\u00e9ries, heatmap et statistiques d\u00e9taill\u00e9es",
-      "Cr\u00e9ez des objectifs avec jalons, suivez votre progression et visualisez l'avancement",
-      "Programmez des alarmes intelligentes en arri\u00e8re-plan avec snooze et sons personnalis\u00e9s, m\u00eame app ferm\u00e9e",
-      "Enregistrez et cat\u00e9gorisez vos d\u00e9penses, suivez les tendances et surveillez vos budgets",
-      "Acc\u00e9dez au Hub IA avec assistant vocal, coach de vie, muse cr\u00e9ative et d\u00e9fis dynamiques",
-      "Suivez qui vous doit et \u00e0 qui vous devez, avec un statut de paiement clair",
-      "Sauvegarde cloud sur Google Drive : sauvegardez et restaurez toutes vos donn\u00e9es en un tap, m\u00eame sur un nouveau t\u00e9l\u00e9phone",
-      "Fonctionne enti\u00e8rement hors ligne, vos donn\u00e9es restent priv\u00e9es et chiffr\u00e9es sur votre appareil"
+      { title: "Tenir ses habitudes", text: "Chaque jour, semaine ou mois, avec les séries et les statistiques." },
+      { title: "Avancer sur ses objectifs", text: "Des étapes claires et une progression visible." },
+      { title: "Se réveiller à l’heure", text: "Des alarmes qui sonnent même quand l’app est fermée." },
+      { title: "Surveiller son budget", text: "Dépenses par catégorie, tendances et limites du mois." },
+      { title: "Suivre les dettes", text: "Qui vous doit, à qui vous devez, et ce qui est payé." },
+      { title: "Demander à l’IA", text: "Un assistant vocal, un coach et des défis." }
     ],
     // Temporarily hidden while Velora is free:
     // tiers: [
@@ -446,10 +343,119 @@ const APPS = [
     }
   },
   {
+    id: "fabwash",
+    name: "FabWash",
+    tagline: "Carwash Management System",
+    tagline_fr: "Système de Gestion de Carwash",
+    hook: "The car wash, from plate to invoice",
+    hook_fr: "Le carwash, de la plaque à la facture",
+    offer: "Price on request",
+    offer_fr: "Prix sur demande",
+    door: appAsset("fabwash", "screenshots/fabwash-dashboard.webp"),
+    doors: [appAsset("fabwash", "screenshots/fabwash-registration.webp"), appAsset("fabwash", "screenshots/fabwash-dashboard.webp"), appAsset("fabwash", "screenshots/fabwash-settings.webp")],
+    developer: "Samandari",
+    category: "Business",
+    hasGuide: true,
+    version: "1.0.0",
+    languages: ["Français", "English"],
+    icon: appAsset("fabwash", "icon.webp"),
+    screenshots: [
+      appAsset("fabwash", "screenshots/fabwash-login.webp"),
+      appAsset("fabwash", "screenshots/fabwash-dashboard.webp"),
+      appAsset("fabwash", "screenshots/fabwash-vehicle-list.webp"),
+      appAsset("fabwash", "screenshots/fabwash-registration.webp"),
+      appAsset("fabwash", "screenshots/fabwash-invoice.webp"),
+      appAsset("fabwash", "screenshots/fabwash-expenses.webp"),
+      appAsset("fabwash", "screenshots/fabwash-employees.webp"),
+      appAsset("fabwash", "screenshots/fabwash-reports.webp"),
+      appAsset("fabwash", "screenshots/fabwash-loyalty.webp"),
+      appAsset("fabwash", "screenshots/fabwash-client-detail.webp"),
+      appAsset("fabwash", "screenshots/fabwash-settings.webp")
+    ],
+    videos: [],
+    downloadUrl: "mailto:cezaremardini10@gmail.com?subject=FabWash",
+    downloadSource: "contact",
+    shortDesc: "Vehicles, invoices, washer pay and loyal customers.",
+    shortDesc_fr: "Véhicules, factures, salaires des laveurs et clients fidèles.",
+    description: "FabWash runs a car wash from the first vehicle to the evening report. The cashier enters the plate and the wash, the invoice comes out at once, and each washer’s pay works itself out. The app works offline and syncs as soon as the network is back.",
+    description_fr: "FabWash gère un carwash du premier véhicule au rapport du soir. Le caissier enregistre la plaque et le lavage, la facture sort aussitôt, et le salaire de chaque laveur se calcule tout seul. L’app marche hors ligne et se synchronise dès que le réseau revient.",
+    features: [
+      { title: "Register a vehicle", text: "Plate, type, wash, washer: four steps." },
+      { title: "Give an invoice", text: "As a PDF or on a Bluetooth printer." },
+      { title: "Pay the washers", text: "A percentage you set, 30% by default." },
+      { title: "Keep your customers", text: "One free wash every 10 visits, tracked by plate." },
+      { title: "Record expenses", text: "Rations, pay, infrastructure and the rest." },
+      { title: "See the day", text: "Income, expenses and net, to share on WhatsApp." }
+    ],
+    features_fr: [
+      { title: "Enregistrer un véhicule", text: "Plaque, type, lavage, laveur : quatre étapes." },
+      { title: "Donner une facture", text: "En PDF ou sur imprimante Bluetooth." },
+      { title: "Payer les laveurs", text: "Un pourcentage réglable, 30 % par défaut." },
+      { title: "Garder les clients", text: "Un lavage offert tous les 10 passages, selon la plaque." },
+      { title: "Noter les dépenses", text: "Ration, salaires, infrastructure et le reste." },
+      { title: "Voir la journée", text: "Recettes, dépenses et net, à partager sur WhatsApp." }
+    ],
+    legal: {
+      developer: "Samandari",
+      email: "cezaremardini10@gmail.com",
+      effectiveDate: "2026-04-25",
+      dataLocal: [
+        "Vehicle registration records (plate number, type, wash type, date)",
+        "Employee information (name, PIN hash, role)",
+        "Invoice and expense records",
+        "Client loyalty tracking data",
+        "App configuration and preferences"
+      ],
+      dataLocal_fr: [
+        "Registres d'enregistrement des véhicules (plaque, type, type de lavage, date)",
+        "Informations des employés (nom, hash PIN, rôle)",
+        "Registres de factures et de dépenses",
+        "Données de suivi de fidélité clients",
+        "Configuration et préférences de l'application"
+      ],
+      dataCloud: [
+        "All local data synced to Firebase Firestore (with automatic sync when online)"
+      ],
+      dataCloud_fr: [
+        "Toutes les données locales synchronisées sur Firebase Firestore (synchronisation automatique en ligne)"
+      ],
+      thirdParty: [
+        { name: "Firebase Firestore", purpose: "Cloud sync and backup", purpose_fr: "Synchronisation cloud et sauvegarde" },
+        { name: "Firebase Auth", purpose: "Project authentication", purpose_fr: "Authentification du projet" }
+      ],
+      noAnalytics: true,
+      noAds: true,
+      country: "Burundi",
+      privacyExtra: [
+        { title: "PIN Authentication", title_fr: "Authentification par PIN",
+          desc: "FabWash uses PIN codes for admin and cashier login. PINs are hashed using SHA-256 before storage. The admin PIN is stored in the app configuration, not transmitted externally.",
+          desc_fr: "FabWash utilise des codes PIN pour la connexion admin et caissier. Les PIN sont hachés en SHA-256 avant stockage. Le PIN admin est stocké dans la configuration de l'app, non transmis à l'extérieur." },
+        { title: "Cloud Sync", title_fr: "Synchronisation cloud",
+          desc: "When online, FabWash automatically syncs data to Firebase Firestore. You can also manually push or pull data from Settings. All transfers are encrypted via HTTPS.",
+          desc_fr: "Lorsqu'il est en ligne, FabWash synchronise automatiquement les données sur Firebase Firestore. Vous pouvez aussi pousser ou tirer les données manuellement depuis les Paramètres. Tous les transferts sont chiffrés via HTTPS." },
+        { title: "Backup & Restore", title_fr: "Sauvegarde et restauration",
+          desc: "FabWash supports local JSON backup and restore as a fallback. Backup files are stored on your device at a location you choose.",
+          desc_fr: "FabWash supporte la sauvegarde et restauration locale en JSON comme solution de secours. Les fichiers de sauvegarde sont stockés sur votre appareil à l'emplacement de votre choix." }
+      ],
+      termsExtra: [
+        { title: "Cloud Sync", title_fr: "Synchronisation cloud",
+          desc: "Cloud sync stores your carwash data on Firebase Firestore. You are responsible for securing access to the Firebase project. FabWash is not liable for data loss due to Firebase service issues.",
+          desc_fr: "La synchronisation cloud stocke vos données de carwash sur Firebase Firestore. Vous êtes responsable de la sécurisation de l'accès au projet Firebase. FabWash n'est pas responsable de la perte de données due à des problèmes de service Firebase." },
+        { title: "Business Data", title_fr: "Données commerciales",
+          desc: "All business data (vehicles, invoices, expenses, salaries) entered into FabWash remains your property. We do not access, sell, or share this data.",
+          desc_fr: "Toutes les données commerciales (véhicules, factures, dépenses, salaires) saisies dans FabWash restent votre propriété. Nous n'accédons pas, ne vendons pas et ne partageons pas ces données." }
+      ]
+    }
+  },
+  {
     id: "notifspy",
     name: "NotifSpy",
     tagline: "Notification Tracker",
     tagline_fr: "Traqueur de Notifications",
+    hook: "Read a deleted message",
+    hook_fr: "Relire un message supprimé",
+    offer: "Coming soon, free",
+    offer_fr: "Bientôt, gratuite",
     developer: "Samandari",
     category: "Utility",
     price: "free",
@@ -459,27 +465,21 @@ const APPS = [
     icon: appAsset("notifspy", "icon.webp"),
     screenshots: [],
     downloadUrl: null,
-    shortDesc: "Captures every notification on your phone silently and lets you recover deleted or dismissed messages.",
-    shortDesc_fr: "Capture silencieusement chaque notification sur votre t\u00e9l\u00e9phone et permet de r\u00e9cup\u00e9rer les messages supprim\u00e9s.",
-    description: "NotifSpy is an Android app that silently captures every notification on your phone and lets you recover deleted or dismissed messages. Never lose an important message again, even if someone deletes it on WhatsApp or Telegram before you can read it.",
-    description_fr: "NotifSpy est une application Android qui capture silencieusement chaque notification sur votre t\u00e9l\u00e9phone et permet de r\u00e9cup\u00e9rer les messages supprim\u00e9s. Ne perdez plus jamais un message important, m\u00eame si quelqu'un le supprime sur WhatsApp ou Telegram avant que vous puissiez le lire.",
+    shortDesc: "Keeps every notification, even if it is deleted later.",
+    shortDesc_fr: "Garde chaque notification, même effacée ensuite.",
+    description: "NotifSpy keeps a copy of every notification you receive. If someone deletes a message before you read it, you find it in the app. Everything stays on your phone, nothing is sent anywhere.",
+    description_fr: "NotifSpy garde une copie de chaque notification reçue. Si quelqu’un supprime son message avant que vous le lisiez, vous le retrouvez dans l’app. Tout reste sur votre téléphone, rien n’est envoyé ailleurs.",
     features: [
-      "Captures notification content before it gets removed, so you can read deleted WhatsApp and Telegram messages",
-      "Browse notifications grouped by app, with dedicated views for messaging apps",
-      "Filter within any app by specific contact or conversation to find exactly what you need",
-      "Search across all your notifications with counters for captured and deleted messages",
-      "Beautiful dark theme optimized for modern phone screens",
-      "Notifications are captured in real time, even in the background",
-      "All data is stored on your device only, nothing is sent to the cloud"
+      { title: "Find a deleted message", text: "WhatsApp and Telegram included." },
+      { title: "Sort by app", text: "With a separate view for messaging apps." },
+      { title: "Filter", text: "By contact or by conversation." },
+      { title: "Search", text: "In every notification kept." }
     ],
     features_fr: [
-      "Capture le contenu des notifications avant suppression pour lire les messages WhatsApp et Telegram effac\u00e9s",
-      "Parcourez les notifications group\u00e9es par application, avec des vues d\u00e9di\u00e9es pour les apps de messagerie",
-      "Filtrez dans n'importe quelle app par contact ou conversation sp\u00e9cifique",
-      "Recherchez dans toutes vos notifications avec compteurs de captures et suppressions",
-      "Beau th\u00e8me sombre optimis\u00e9 pour les \u00e9crans de t\u00e9l\u00e9phones modernes",
-      "Les notifications sont captur\u00e9es en temps r\u00e9el, m\u00eame en arri\u00e8re-plan",
-      "Toutes les donn\u00e9es restent sur votre appareil uniquement, rien n'est envoy\u00e9 au cloud"
+      { title: "Retrouver un message effacé", text: "WhatsApp et Telegram compris." },
+      { title: "Ranger par application", text: "Avec une vue à part pour les messageries." },
+      { title: "Filtrer", text: "Par contact ou par conversation." },
+      { title: "Chercher", text: "Dans toutes les notifications gardées." }
     ],
     tiers: [],
     legal: {
