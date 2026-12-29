@@ -80,6 +80,7 @@ function renderHead(app, page) {
     `  <title>${escapeText(title)}</title>`,
     `  <meta name="description" content="${escapeText(title)} — ${escapeText(app.tagline)}" />`,
     `  <link rel="canonical" href="${SITE_URL}/apps/${app.id}/${page}.html" />`,
+    '  <link rel="icon" href="../../assets/apps/' + app.id + '/icon.webp" />',
     '  <link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />',
     '  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />',
     '  <link rel="stylesheet" href="../../assets/css/base.css" />',

@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <!-- A wrong address can be at any depth: every link starts from the root of the site, or from this folder when the file is opened directly. -->
+  <base href="/" />
+  <script>if (location.protocol === "file:") document.querySelector("base").href = location.href;</script>
   <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
   <script src="assets/js/access-gate.js?v=6d9e4f9c"></script>
 <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found • Sama Apps</title>
   <meta name="description" content="The page you're looking for doesn't exist." />
-  <link rel="icon" href="/assets/img/favicon.ico" />
+  <link rel="icon" href="assets/img/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=3aba1cc0" />
-  <link rel="stylesheet" href="/assets/css/shops.css?v=0b0460e7" />
+  <link rel="stylesheet" href="assets/css/base.css?v=3aba1cc0" />
+  <link rel="stylesheet" href="assets/css/shops.css?v=0b0460e7" />
 </head>
 <body data-shop="none">
   <header class="header">
     <div class="container header__inner">
-      <a href="/" class="header__home">
-        <img src="/assets/img/logo-mark.webp" alt="" width="40" height="40" />
+      <a href="index.html" class="header__home">
+        <img src="assets/img/logo-mark.webp" alt="" width="40" height="40" />
         <span>Sama Apps</span>
       </a>
       <nav class="header__nav">
@@ -33,9 +36,9 @@
 
   <main id="notFound"></main>
 
-  <script src="/assets/js/i18n.js?v=6dcda5b9"></script>
-  <script src="/assets/js/main.js?v=24f84ad2"></script>
-  <script src="/assets/js/shops.js?v=bd757a60"></script>
-  <script src="/assets/js/not-found.js?v=5699fd58"></script>
+  <script src="assets/js/i18n.js?v=6dcda5b9"></script>
+  <script src="assets/js/main.js?v=24f84ad2"></script>
+  <script src="assets/js/shops.js?v=bd757a60"></script>
+  <script src="assets/js/not-found.js?v=f75d894b"></script>
 </body>
 </html>
