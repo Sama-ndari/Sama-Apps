@@ -1,3 +1,5 @@
+var _lightingTimer = null;
+
 document.addEventListener("DOMContentLoaded", function () {
   applyUrlLang();
   initTheme();
@@ -41,9 +43,18 @@ function initTheme() {
   });
 }
 
+/** At nightfall the signs light up one after the other (motion.css). */
+function lightSigns(theme) {
+  var root = document.documentElement;
+  clearTimeout(_lightingTimer);
+  root.classList.toggle("is-lighting", theme === "dark");
+  _lightingTimer = setTimeout(function () { root.classList.remove("is-lighting"); }, 2200);
+}
+
 function applyTheme(next, sourceBtn) {
   var apply = function () {
     document.documentElement.setAttribute("data-theme", next);
+    lightSigns(next);
     setTheme(next);
     updateThemeIcon(next);
   };

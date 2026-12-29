@@ -19,7 +19,8 @@ A simple static marketplace to discover and download Android apps built by indep
 - Search (accents ignored) and filter by category
 - App pages with screenshots, videos, licenses and download links
 - User guides and legal pages with a table of contents
-- Day / night mode
+- Day / night mode, the signs light up when night falls
+- Shops open once per visit; all motion is off when the visitor asked for less
 - English / French (E-Sama guide and legal pages also in Kiswahili)
 - Fully responsive (mobile, tablet, desktop)
 
@@ -34,6 +35,7 @@ Pure HTML, CSS, and vanilla JavaScript. No frameworks, no build step.
 | `assets/css/base.css` | Day and night colours, header, buttons, footer |
 | `assets/css/shops.css` | Paint of each shop, sign, awning, phone door, shutter |
 | `assets/css/home.css`, `detail.css`, `reading.css` | Home, app page, guide and legal pages |
+| `assets/css/motion.css` | Shops opening, closed shutter, signs lighting up at night |
 | `assets/js/shops.js` | HTML of the shop parts, shared by every page |
 | `assets/js/apps.js` | Everything about each app: texts, screenshots, links |
 

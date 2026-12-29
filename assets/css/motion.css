@@ -1,0 +1,92 @@
+/* The street comes to life: shops open, signs light up at night.
+   Everything stays still, open and lit for people who asked for less motion. */
+
+/* ========== NIGHT: lit signs ========== */
+[data-theme="dark"] .sign { box-shadow: 0 0 30px color-mix(in srgb, var(--sign) 45%, transparent); }
+
+/* ========== INSIDE A CLOSED SHOP: a light left on behind the shutter ========== */
+.front__doors { overflow: hidden; }
+.front__doors:has(.shutter) {
+  background: linear-gradient(#14171c calc(100% - 90px), #ffd98a) center / calc(94% - 2px) 100% no-repeat;
+}
+
+/* --turn: how long a shop waits for the one before it. */
+@media (min-width: 601px) {
+  .shop:nth-child(2) { --turn: 1; }
+}
+
+@media (min-width: 1081px) {
+  .shop:nth-child(3) { --turn: 2; }
+  .shop:nth-child(4) { --turn: 3; }
+}
+
+.neighbours__grid a:nth-child(1) { --turn: 1; }
+.neighbours__grid a:nth-child(2) { --turn: 2; }
+.neighbours__grid a:nth-child(3) { --turn: 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ========== MORNING: awning down, then shutter up ========== */
+  .is-closed .awning { transform: scaleY(0); }
+  .is-opening .awning {
+    transform-origin: top;
+    animation: awning-unroll 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--turn, 0) * 0.15s) backwards;
+  }
+
+  .shop:is(.is-closed, .is-opening) .front__doors { position: relative; }
+  .shop:is(.is-closed, .is-opening) .front__doors:has(.door)::before {
+    content: "";
+    position: absolute;
+    inset: 0 3%;
+    z-index: 1;
+    border-bottom: 18px solid #7c848e;
+    background: repeating-linear-gradient(#b4bac2 0 20px, #c9ced4 20px 40px);
+  }
+  .shop.is-opening .front__doors:has(.door)::before {
+    animation: shutter-up 0.75s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--turn, 0) * 0.15s + 0.25s) forwards;
+  }
+
+  /* ========== APP PAGE: the phones come up one by one ========== */
+  .shop-hero.is-opening .door {
+    animation: door-rise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.3s backwards;
+  }
+  .shop-hero.is-opening .door:nth-child(2) { animation-delay: 0.42s; }
+  .shop-hero.is-opening .door:nth-child(3) { animation-delay: 0.54s; }
+
+  /* ========== NOT OPEN YET: the shutter tries, then falls back ========== */
+  .shop .shutter,
+  .shop-hero .shutter { animation: shutter-try 8s linear 1.4s infinite; }
+
+  /* ========== NIGHTFALL: main.js adds .is-lighting when the theme turns dark ========== */
+  .is-lighting .sign {
+    animation: sign-on 0.9s linear calc(var(--turn, 0) * 0.22s + 0.25s) backwards;
+  }
+}
+
+@keyframes awning-unroll {
+  from { transform: scaleY(0); }
+}
+
+@keyframes shutter-up {
+  to { transform: translateY(-101%); }
+}
+
+@keyframes door-rise {
+  from { transform: translateY(102%); }
+}
+
+@keyframes shutter-try {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  9% { transform: translateY(-54px); }
+  11% { transform: translateY(-48px); }
+  15% { transform: translateY(-56px); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  19% { transform: none; animation-timing-function: ease-out; }
+  20.5% { transform: translateY(-7px); animation-timing-function: ease-in; }
+  22%, 100% { transform: none; }
+}
+
+@keyframes sign-on {
+  0%, 18% { filter: brightness(0.35) saturate(0.6); box-shadow: none; }
+  24%, 34% { filter: none; }
+  42%, 58% { filter: brightness(0.45) saturate(0.7); box-shadow: none; }
+  66%, 100% { filter: none; }
+}

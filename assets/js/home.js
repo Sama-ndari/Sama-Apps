@@ -90,6 +90,27 @@ function initFinder() {
   };
 }
 
+/** Once per visit, each shop opens when it is seen. A new search or language finds them open. */
+function openStreetOnce() {
+  try {
+    if (sessionStorage.getItem("sama-street-open")) return;
+    sessionStorage.setItem("sama-street-open", "1");
+  } catch (_error) {
+    return; // Storage blocked: show the street open rather than replay it on every page.
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      entry.target.parentNode.classList.replace("is-closed", "is-opening");
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".shop__facade").forEach(function (facade) {
+    facade.parentNode.classList.add("is-closed");
+    observer.observe(facade);
+  });
+}
+
 /** Fills index.html in the current language. */
 function renderHomePage() {
   applyCommonI18n();
@@ -99,4 +120,5 @@ function renderHomePage() {
   renderFilters();
   initFinder();
   renderStreet();
+  openStreetOnce();
 }

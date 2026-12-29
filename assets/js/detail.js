@@ -1,6 +1,8 @@
 /* App page: the shop front, then what is inside. */
 
 var _lightboxKeyHandler = null;
+/* The front opens when the page arrives, not again when the language changes. */
+var _isFrontOpen = false;
 
 function findApp(appId) {
   return APPS.find(function (app) { return app.id === appId; }) || null;
@@ -46,7 +48,10 @@ function renderShopHero(app) {
   var inside = app.doors && app.doors.length
     ? app.doors.map(function (src) { return shopDoor(src); }).join("")
     : shopShutter(t("shutter_dev"));
-  document.getElementById("appHero").innerHTML =
+  var hero = document.getElementById("appHero");
+  hero.classList.toggle("is-opening", !_isFrontOpen);
+  _isFrontOpen = true;
+  hero.innerHTML =
     '<div class="container shop-hero__inner">' +
       '<div class="shop-hero__text">' +
         "<h1>" + shopSign(app.name, "large") + '<span class="shop-hero__hook">' + tApp(app, "hook") + "</span></h1>" +
