@@ -225,7 +225,7 @@ const APPS = [
     category: "Productivity",
     price: "free",
     hasGuide: true,
-    version: "1.1.0",
+    version: "1.1.1",
     languages: ["English", "Fran\u00e7ais"],
     icon: appAsset("velora", "icon.webp"),
     screenshots: [
