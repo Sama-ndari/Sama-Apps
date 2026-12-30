@@ -1,4 +1,4 @@
-/** Full legal text synced from app ARB (Velora + E-Sama). Regenerate via scripts or Python from lib/l10n/*.arb */
+/** Full legal text synced from app ARB (Velora + ESama). Regenerate via scripts or Python from lib/l10n/*.arb */
 const LEGAL_FULL = {
   "velora": {
     "privacy": {
@@ -311,9 +311,9 @@ const LEGAL_FULL = {
   "esama": {
     "privacy": {
       "intro": {
-        "en": "E-Sama is developed by Samandari. This Privacy Policy explains how we collect, use, store, and protect your information when you use the app.",
-        "fr": "E-Sama est développée par Samandari. Cette politique explique comment nous collectons, utilisons, stockons et protégeons vos informations.",
-        "sw": "E-Sama imeundwa na Samandari. Sera hii inaeleza jinsi tunavyokusanya, kutumia, kuhifadhi na kulinda taarifa zako."
+        "en": "ESama is developed by Samandari. This Privacy Policy explains how we collect, use, store, and protect your information when you use the app.",
+        "fr": "ESama est développée par Samandari. Cette politique explique comment nous collectons, utilisons, stockons et protégeons vos informations.",
+        "sw": "ESama imeundwa na Samandari. Sera hii inaeleza jinsi tunavyokusanya, kutumia, kuhifadhi na kulinda taarifa zako."
       },
       "sections": [
         {
@@ -323,9 +323,9 @@ const LEGAL_FULL = {
             "sw": "Ukusanyaji wa Data"
           },
           "content": {
-            "en": "E-Sama stores the following data locally on your device. We do not have access by default. Data stays on your device unless you export, back up, or use optional Premium AI features.\n\n• Sales, purchases, inventory, and stock records\n• Client and supplier information\n• Expenses, debts, and profit reports\n• Rental and restaurant data (when those modes are enabled)\n• Multi-store settings and app preferences\n• Notification and printer settings\n\nIf you enable cloud backup, selected data may be transmitted to your Google Drive (explicit consent).",
-            "fr": "E-Sama stocke les données suivantes localement sur votre appareil. Nous n'y avons pas accès par défaut. Elles restent sur l'appareil sauf export, sauvegarde ou IA Premium optionnelle.\n\n• Ventes, achats, inventaire et stock\n• Clients et fournisseurs\n• Dépenses, dettes et rapports de profit\n• Données location et restaurant (si activées)\n• Paramètres multi-boutiques et préférences\n• Notifications et imprimante\n\nAvec la sauvegarde cloud, les données sélectionnées peuvent être transmises à Google Drive (consentement explicite).",
-            "sw": "E-Sama inahifadhi data ifuatayo hapa ndani kwenye kifaa chako. Kwa chaguo-msingi hatuna ufikiaji. Data inabaki kwenye kifaa isipokuwa uhamishe, kuhifadhi, au kutumia AI ya Premium.\n\n• Mauzo, manunuzi, hesabu na rekodi za stock\n• Wateja na wasambazaji\n• Matumizi, madeni na ripoti za faida\n• Data ya kukodisha na mgahawa (inapowezeshwa)\n• Mipangilio ya maduka mengi na mapendeleo\n• Arifa na mipangilio ya printa\n\nUkiwasha hifadhi ya wingu, data iliyochaguliwa inaweza kutumwa Google Drive (kwa idhini wazi)."
+            "en": "ESama stores the following data locally on your device. We do not have access by default. Data stays on your device unless you export, back up, or use optional Premium AI features.\n\n• Sales, purchases, inventory, and stock records\n• Client and supplier information\n• Expenses, debts, and profit reports\n• Rental and restaurant data (when those modes are enabled)\n• Multi-store settings and app preferences\n• Notification and printer settings\n\nIf you enable cloud backup, selected data may be transmitted to your Google Drive (explicit consent).",
+            "fr": "ESama stocke les données suivantes localement sur votre appareil. Nous n'y avons pas accès par défaut. Elles restent sur l'appareil sauf export, sauvegarde ou IA Premium optionnelle.\n\n• Ventes, achats, inventaire et stock\n• Clients et fournisseurs\n• Dépenses, dettes et rapports de profit\n• Données location et restaurant (si activées)\n• Paramètres multi-boutiques et préférences\n• Notifications et imprimante\n\nAvec la sauvegarde cloud, les données sélectionnées peuvent être transmises à Google Drive (consentement explicite).",
+            "sw": "ESama inahifadhi data ifuatayo hapa ndani kwenye kifaa chako. Kwa chaguo-msingi hatuna ufikiaji. Data inabaki kwenye kifaa isipokuwa uhamishe, kuhifadhi, au kutumia AI ya Premium.\n\n• Mauzo, manunuzi, hesabu na rekodi za stock\n• Wateja na wasambazaji\n• Matumizi, madeni na ripoti za faida\n• Data ya kukodisha na mgahawa (inapowezeshwa)\n• Mipangilio ya maduka mengi na mapendeleo\n• Arifa na mipangilio ya printa\n\nUkiwasha hifadhi ya wingu, data iliyochaguliwa inaweza kutumwa Google Drive (kwa idhini wazi)."
           }
         },
         {
@@ -335,9 +335,9 @@ const LEGAL_FULL = {
             "sw": "Uhifadhi wa Data"
           },
           "content": {
-            "en": "All your data is stored locally on your device in an encrypted database. We do not operate servers that store your business data. Cloud backup uses HTTPS to your personal Google Drive. E-Sama does not access your Drive outside the app backup folder.",
-            "fr": "Toutes vos données sont stockées localement dans une base chiffrée. Nous n'exploitons aucun serveur pour vos données business. La cloud utilise HTTPS vers votre Google Drive. E-Sama n'accède pas à Drive hors du dossier de sauvegarde.",
-            "sw": "Data yako yote imehifadhiwa ndani kwenye kifaa katika hifadhi iliyosimbwa. Hatuna seva zinazohifadhi data yako ya biashara. Wingu inatumia HTTPS kwenda Google Drive yako. E-Sama haifikii folda ya nakala nje ya programu."
+            "en": "All your data is stored locally on your device in an encrypted database. We do not operate servers that store your business data. Cloud backup uses HTTPS to your personal Google Drive. ESama does not access your Drive outside the app backup folder.",
+            "fr": "Toutes vos données sont stockées localement dans une base chiffrée. Nous n'exploitons aucun serveur pour vos données business. La cloud utilise HTTPS vers votre Google Drive. ESama n'accède pas à Drive hors du dossier de sauvegarde.",
+            "sw": "Data yako yote imehifadhiwa ndani kwenye kifaa katika hifadhi iliyosimbwa. Hatuna seva zinazohifadhi data yako ya biashara. Wingu inatumia HTTPS kwenda Google Drive yako. ESama haifikii folda ya nakala nje ya programu."
           }
         },
         {
@@ -383,9 +383,9 @@ const LEGAL_FULL = {
             "sw": "Vipengele vya AI (Hiari)"
           },
           "content": {
-            "en": "Premium plans may include optional AI features that require internet. When used, a short message description you enter is sent to the Creative Muse backend to generate French, English, and Swahili notification text. Your sales, inventory, and client records are not sent. Data is not stored or used for training by the provider.\n\nThe AI feature generates text only: E-Sama never generates or edits images, and never sends data obtained from Google APIs (such as your Google Drive backups) to any AI service.",
-            "fr": "Les forfaits Premium peuvent inclure des fonctions IA nécessitant internet. Une courte description saisie est envoyée au backend Creative Muse pour générer du texte en français, anglais et swahili. Vos ventes, stock et clients ne sont pas envoyés. Les données ne sont ni stockées ni utilisées pour l'entraînement.\n\nL'IA génère uniquement du texte : E-Sama ne génère ni ne modifie jamais d'images, et n'envoie jamais à un service d'IA des données obtenues via les API Google (comme vos sauvegardes Google Drive).",
-            "sw": "Mipango ya Premium inaweza kujumuisha AI inayohitaji mtandao. Maelezo mafupi unayoyaingiza yanaweza kutumwa kwa Creative Muse kuzalisha maandishi ya Kifaransa, Kiingereza na Kiswahili. Mauzo, hesabu na wateja hawatumiliki. Data haihifadhiwa wala kutumika kwa mafunzo.\n\nAI inazalisha maandishi pekee: E-Sama haizalishi wala kuhariri picha kamwe, na haitumi kamwe kwa huduma yoyote ya AI data inayopatikana kupitia API za Google (kama nakala zako za Google Drive)."
+            "en": "Premium plans may include optional AI features that require internet. When used, a short message description you enter is sent to the Creative Muse backend to generate French, English, and Swahili notification text. Your sales, inventory, and client records are not sent. Data is not stored or used for training by the provider.\n\nThe AI feature generates text only: ESama never generates or edits images, and never sends data obtained from Google APIs (such as your Google Drive backups) to any AI service.",
+            "fr": "Les forfaits Premium peuvent inclure des fonctions IA nécessitant internet. Une courte description saisie est envoyée au backend Creative Muse pour générer du texte en français, anglais et swahili. Vos ventes, stock et clients ne sont pas envoyés. Les données ne sont ni stockées ni utilisées pour l'entraînement.\n\nL'IA génère uniquement du texte : ESama ne génère ni ne modifie jamais d'images, et n'envoie jamais à un service d'IA des données obtenues via les API Google (comme vos sauvegardes Google Drive).",
+            "sw": "Mipango ya Premium inaweza kujumuisha AI inayohitaji mtandao. Maelezo mafupi unayoyaingiza yanaweza kutumwa kwa Creative Muse kuzalisha maandishi ya Kifaransa, Kiingereza na Kiswahili. Mauzo, hesabu na wateja hawatumiliki. Data haihifadhiwa wala kutumika kwa mafunzo.\n\nAI inazalisha maandishi pekee: ESama haizalishi wala kuhariri picha kamwe, na haitumi kamwe kwa huduma yoyote ya AI data inayopatikana kupitia API za Google (kama nakala zako za Google Drive)."
           }
         },
         {
@@ -407,9 +407,9 @@ const LEGAL_FULL = {
             "sw": "Hifadhi ya Wingu"
           },
           "content": {
-            "en": "If you enable cloud backup, your selected data is stored on your personal Google Drive account. E-Sama does not have access to your Google Drive — data transfer uses Google's secure OAuth2 authentication. You can delete your cloud data at any time.",
-            "fr": "Si vous activez la sauvegarde cloud, vos données sélectionnées sont stockées sur votre Google Drive personnel. E-Sama n'a pas accès à votre Drive — transfert via OAuth2 Google. Vous pouvez supprimer vos données cloud à tout moment.",
-            "sw": "Ukiwasha hifadhi ya wingu, data iliyochaguliwa inahifadhiwa kwenye Google Drive yako. E-Sama haina ufikiaji wa Drive yako — uhamisho unatumia OAuth2 salama wa Google. Unaweza kufuta data ya wingu wakati wowote."
+            "en": "If you enable cloud backup, your selected data is stored on your personal Google Drive account. ESama does not have access to your Google Drive — data transfer uses Google's secure OAuth2 authentication. You can delete your cloud data at any time.",
+            "fr": "Si vous activez la sauvegarde cloud, vos données sélectionnées sont stockées sur votre Google Drive personnel. ESama n'a pas accès à votre Drive — transfert via OAuth2 Google. Vous pouvez supprimer vos données cloud à tout moment.",
+            "sw": "Ukiwasha hifadhi ya wingu, data iliyochaguliwa inahifadhiwa kwenye Google Drive yako. ESama haina ufikiaji wa Drive yako — uhamisho unatumia OAuth2 salama wa Google. Unaweza kufuta data ya wingu wakati wowote."
           }
         },
         {
@@ -419,9 +419,9 @@ const LEGAL_FULL = {
             "sw": "Huduma za API za Google — Matumizi Machache"
           },
           "content": {
-            "en": "E-Sama requests only the Google Drive \"drive.file\" permission, which lets it see and manage only the backup files it creates in your Drive — never your other files. This access is used solely to save and restore your backups at your request. This data is not sold, not used for advertising, and not used to train AI models, and Samandari has no access to it.\n\nE-Sama's use and transfer of information received from Google APIs will adhere to the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Google API Services User Data Policy</a>, including the Limited Use requirements.",
-            "fr": "E-Sama demande uniquement la permission Google Drive « drive.file », qui lui permet de voir et gérer seulement les fichiers de sauvegarde qu'elle crée dans votre Drive — jamais vos autres fichiers. Cet accès sert uniquement à enregistrer et restaurer vos sauvegardes à votre demande. Ces données ne sont pas vendues, pas utilisées à des fins publicitaires ni pour entraîner des modèles d'IA, et Samandari n'y a pas accès.\n\nL'utilisation et le transfert par E-Sama des informations reçues des API Google respectent les <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Règles relatives aux données utilisateur des services d'API Google</a> (Google API Services User Data Policy), y compris les exigences d'utilisation limitée (Limited Use).",
-            "sw": "E-Sama inaomba ruhusa ya Google Drive \"drive.file\" pekee, inayoiruhusu kuona na kusimamia faili za nakala inazounda kwenye Drive yako tu — kamwe si faili zako nyingine. Ufikiaji huu unatumika tu kuhifadhi na kurejesha nakala zako unapoomba. Data hii haiuzwi, haitumiki kwa matangazo wala kufunza miundo ya AI, na Samandari haina ufikiaji wake.\n\nMatumizi na uhamishaji wa E-Sama wa taarifa zinazopokelewa kutoka API za Google yatafuata <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Sera ya Data ya Watumiaji ya Huduma za API za Google</a> (Google API Services User Data Policy), ikiwemo masharti ya Matumizi Machache (Limited Use)."
+            "en": "ESama requests only the Google Drive \"drive.file\" permission, which lets it see and manage only the backup files it creates in your Drive — never your other files. This access is used solely to save and restore your backups at your request. This data is not sold, not used for advertising, and not used to train AI models, and Samandari has no access to it.\n\nESama's use and transfer of information received from Google APIs will adhere to the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Google API Services User Data Policy</a>, including the Limited Use requirements.",
+            "fr": "ESama demande uniquement la permission Google Drive « drive.file », qui lui permet de voir et gérer seulement les fichiers de sauvegarde qu'elle crée dans votre Drive — jamais vos autres fichiers. Cet accès sert uniquement à enregistrer et restaurer vos sauvegardes à votre demande. Ces données ne sont pas vendues, pas utilisées à des fins publicitaires ni pour entraîner des modèles d'IA, et Samandari n'y a pas accès.\n\nL'utilisation et le transfert par ESama des informations reçues des API Google respectent les <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Règles relatives aux données utilisateur des services d'API Google</a> (Google API Services User Data Policy), y compris les exigences d'utilisation limitée (Limited Use).",
+            "sw": "ESama inaomba ruhusa ya Google Drive \"drive.file\" pekee, inayoiruhusu kuona na kusimamia faili za nakala inazounda kwenye Drive yako tu — kamwe si faili zako nyingine. Ufikiaji huu unatumika tu kuhifadhi na kurejesha nakala zako unapoomba. Data hii haiuzwi, haitumiki kwa matangazo wala kufunza miundo ya AI, na Samandari haina ufikiaji wake.\n\nMatumizi na uhamishaji wa ESama wa taarifa zinazopokelewa kutoka API za Google yatafuata <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener noreferrer\">Sera ya Data ya Watumiaji ya Huduma za API za Google</a> (Google API Services User Data Policy), ikiwemo masharti ya Matumizi Machache (Limited Use)."
           }
         },
         {
@@ -467,9 +467,9 @@ const LEGAL_FULL = {
             "sw": "Ufikiaji wa Hifadhi"
           },
           "content": {
-            "en": "E-Sama requests storage access to export and import backups to a location you choose. No files outside the app backup folder are accessed or modified.",
-            "fr": "E-Sama demande l'accès au stockage pour exporter et importer des sauvegardes à l'emplacement que vous choisissez. Aucun fichier hors du dossier de sauvegarde n'est consulté ou modifié.",
-            "sw": "E-Sama inaomba ufikiaji wa hifadhi ili kusafirisha na kuleta nakala katika eneo unalochagua. Hakuna faili nje ya folda ya nakala inayofikiwa."
+            "en": "ESama requests storage access to export and import backups to a location you choose. No files outside the app backup folder are accessed or modified.",
+            "fr": "ESama demande l'accès au stockage pour exporter et importer des sauvegardes à l'emplacement que vous choisissez. Aucun fichier hors du dossier de sauvegarde n'est consulté ou modifié.",
+            "sw": "ESama inaomba ufikiaji wa hifadhi ili kusafirisha na kuleta nakala katika eneo unalochagua. Hakuna faili nje ya folda ya nakala inayofikiwa."
           }
         },
         {
@@ -491,9 +491,9 @@ const LEGAL_FULL = {
             "sw": "Uthibitishaji wa Kibayometriki"
           },
           "content": {
-            "en": "Fingerprint or face unlock is processed entirely by your device hardware. E-Sama never accesses or stores biometric data.",
-            "fr": "Empreinte ou visage traités par le matériel de l'appareil. E-Sama ne stocke jamais de données biométriques.",
-            "sw": "Alama ya kidole au uso inashughulikiwa na vifaa vya kifaa chako. E-Sama haifiki au kuhifadhi data ya kibayometriki."
+            "en": "Fingerprint or face unlock is processed entirely by your device hardware. ESama never accesses or stores biometric data.",
+            "fr": "Empreinte ou visage traités par le matériel de l'appareil. ESama ne stocke jamais de données biométriques.",
+            "sw": "Alama ya kidole au uso inashughulikiwa na vifaa vya kifaa chako. ESama haifiki au kuhifadhi data ya kibayometriki."
           }
         },
         {
@@ -515,9 +515,9 @@ const LEGAL_FULL = {
             "sw": "Faragha ya Watoto"
           },
           "content": {
-            "en": "E-Sama is not directed at children under 13. We do not knowingly collect personal information from children.",
-            "fr": "E-Sama ne s'adresse pas aux moins de 13 ans. Nous ne collectons pas sciemment de données d'enfants.",
-            "sw": "E-Sama haielekezi watoto chini ya miaka 13. Hatukusanyi data ya watoto kwa makusudi."
+            "en": "ESama is not directed at children under 13. We do not knowingly collect personal information from children.",
+            "fr": "ESama ne s'adresse pas aux moins de 13 ans. Nous ne collectons pas sciemment de données d'enfants.",
+            "sw": "ESama haielekezi watoto chini ya miaka 13. Hatukusanyi data ya watoto kwa makusudi."
           }
         },
         {
@@ -548,9 +548,9 @@ const LEGAL_FULL = {
     },
     "terms": {
       "intro": {
-        "en": "By using E-Sama, you agree to these Terms of Service. If you do not agree, please do not use the app.",
-        "fr": "En utilisant E-Sama, vous acceptez ces Conditions d'utilisation. Sinon, n'utilisez pas l'app.",
-        "sw": "Kwa kutumia E-Sama, unakubali Masharti haya. Usipokubali, usitumie programu."
+        "en": "By using ESama, you agree to these Terms of Service. If you do not agree, please do not use the app.",
+        "fr": "En utilisant ESama, vous acceptez ces Conditions d'utilisation. Sinon, n'utilisez pas l'app.",
+        "sw": "Kwa kutumia ESama, unakubali Masharti haya. Usipokubali, usitumie programu."
       },
       "sections": [
         {
@@ -560,9 +560,9 @@ const LEGAL_FULL = {
             "sw": "Matumizi Yanayokubalika"
           },
           "content": {
-            "en": "E-Sama is a business management application licensed for individual or commercial use. You may not reverse-engineer, decompile, or distribute the app without authorization.",
-            "fr": "E-Sama est une app de gestion commerciale sous licence pour usage individuel ou commercial. Interdiction de rétro-ingénier, décompiler ou distribuer sans autorisation.",
-            "sw": "E-Sama ni programu ya usimamizi wa biashara chini ya matumizi ya mtu binafsi au kibiashara. Hairuhusu kurudia, kubadilisha msimbo au kusambaza bila idhini."
+            "en": "ESama is a business management application licensed for individual or commercial use. You may not reverse-engineer, decompile, or distribute the app without authorization.",
+            "fr": "ESama est une app de gestion commerciale sous licence pour usage individuel ou commercial. Interdiction de rétro-ingénier, décompiler ou distribuer sans autorisation.",
+            "sw": "ESama ni programu ya usimamizi wa biashara chini ya matumizi ya mtu binafsi au kibiashara. Hairuhusu kurudia, kubadilisha msimbo au kusambaza bila idhini."
           }
         },
         {
@@ -620,9 +620,9 @@ const LEGAL_FULL = {
             "sw": "Hifadhi ya Wingu"
           },
           "content": {
-            "en": "Cloud backup stores your data on Google Drive using your Google account. You are responsible for your Google account security. E-Sama is not liable for data loss or unauthorized access to your Google Drive.",
-            "fr": "La sauvegarde cloud stocke vos données sur Google Drive via votre compte Google. Vous êtes responsable de la sécurité de votre compte. E-Sama n'est pas responsable de la perte de données ou de l'accès non autorisé à votre Drive.",
-            "sw": "Hifadhi ya wingu inahifadhi data kwenye Google Drive kupitia akaunti yako. Unawajibika kwa usalama wa akaunti yako ya Google. E-Sama haiwajibiki kwa upotevu wa data au ufikiaji usioruhusiwa."
+            "en": "Cloud backup stores your data on Google Drive using your Google account. You are responsible for your Google account security. ESama is not liable for data loss or unauthorized access to your Google Drive.",
+            "fr": "La sauvegarde cloud stocke vos données sur Google Drive via votre compte Google. Vous êtes responsable de la sécurité de votre compte. ESama n'est pas responsable de la perte de données ou de l'accès non autorisé à votre Drive.",
+            "sw": "Hifadhi ya wingu inahifadhi data kwenye Google Drive kupitia akaunti yako. Unawajibika kwa usalama wa akaunti yako ya Google. ESama haiwajibiki kwa upotevu wa data au ufikiaji usioruhusiwa."
           }
         },
         {
@@ -632,9 +632,9 @@ const LEGAL_FULL = {
             "sw": "Ufikiaji wa Hifadhi"
           },
           "content": {
-            "en": "E-Sama requires device storage access to export and import local backups. This permission is used only for backup and restore operations you initiate.",
-            "fr": "E-Sama nécessite l'accès au stockage pour exporter et importer des sauvegardes locales. Cette permission sert uniquement aux opérations de sauvegarde et restauration que vous lancez.",
-            "sw": "E-Sama inahitaji ufikiaji wa hifadhi ili kusafirisha na kuleta nakala ndani. Ruhusa hii inatumika tu kwa shughuli za kuhifadhi na kurejesha unazozindua wewe."
+            "en": "ESama requires device storage access to export and import local backups. This permission is used only for backup and restore operations you initiate.",
+            "fr": "ESama nécessite l'accès au stockage pour exporter et importer des sauvegardes locales. Cette permission sert uniquement aux opérations de sauvegarde et restauration que vous lancez.",
+            "sw": "ESama inahitaji ufikiaji wa hifadhi ili kusafirisha na kuleta nakala ndani. Ruhusa hii inatumika tu kwa shughuli za kuhifadhi na kurejesha unazozindua wewe."
           }
         },
         {

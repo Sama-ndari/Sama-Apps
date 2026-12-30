@@ -15,7 +15,7 @@ const REMOTE_CONFIGS = [
 const APPS = [
   {
     id: "esama",
-    name: "E-Sama",
+    name: "ESama",
     tagline: "Trilingual Business Management & POS",
     tagline_fr: "Gestion Business Trilingue & POS",
     hook: "Run your shop from your phone",
@@ -31,15 +31,19 @@ const APPS = [
     unlisted: false,
     price: "license",
     hasGuide: true,
-    version: "1.0.4",
+    version: "1.1.0",
     languages: ["English", "Fran\u00e7ais", "Kiswahili"],
     icon: appAsset("esama", "icon.webp"),
     screenshots: [
       appAsset("esama", "screenshots/esama-splash.webp"),
       appAsset("esama", "screenshots/esama-store-types.webp"),
       appAsset("esama", "screenshots/esama-dashboard.webp"),
+      appAsset("esama", "screenshots/esama-widgets.webp"),
+      appAsset("esama", "screenshots/esama-tools.webp"),
       appAsset("esama", "screenshots/esama-pos.webp"),
       appAsset("esama", "screenshots/esama-cart.webp"),
+      appAsset("esama", "screenshots/esama-sale-recorded.webp"),
+      appAsset("esama", "screenshots/esama-receipt.webp"),
       appAsset("esama", "screenshots/esama-inventory.webp"),
       appAsset("esama", "screenshots/esama-inventory-list.webp"),
       appAsset("esama", "screenshots/esama-expenses.webp"),
@@ -47,14 +51,17 @@ const APPS = [
       appAsset("esama", "screenshots/esama-reports.webp"),
       appAsset("esama", "screenshots/esama-crm.webp"),
       appAsset("esama", "screenshots/esama-sales-history.webp"),
+      appAsset("esama", "screenshots/esama-closure.webp"),
       appAsset("esama", "screenshots/esama-rental-dashboard.webp"),
       appAsset("esama", "screenshots/esama-rental-cart.webp"),
       appAsset("esama", "screenshots/esama-rental-catalogue.webp"),
       appAsset("esama", "screenshots/esama-rental-locations.webp"),
+      appAsset("esama", "screenshots/esama-widgets-rental.webp"),
       appAsset("esama", "screenshots/esama-restaurant-menu.webp"),
       appAsset("esama", "screenshots/esama-restaurant-order.webp"),
       appAsset("esama", "screenshots/esama-restaurant-ingredients.webp"),
       appAsset("esama", "screenshots/esama-restaurant-menu-manage.webp"),
+      appAsset("esama", "screenshots/esama-widgets-restaurant.webp"),
       appAsset("esama", "screenshots/esama-multistore.webp"),
       appAsset("esama", "screenshots/esama-cloud-backup.webp"),
       appAsset("esama", "screenshots/esama-settings.webp"),
@@ -71,8 +78,8 @@ const APPS = [
         url: appAsset("esama", "videos/esama-promo.mp4"),
         poster: appAsset("esama", "videos/esama-promo-poster.webp"),
         portrait: true,
-        title: "E-Sama is more than an app",
-        title_fr: "E-Sama, plus qu'une appli"
+        title: "ESama is more than an app",
+        title_fr: "ESama, plus qu'une appli"
       },
       {
         url: "https://player.vimeo.com/video/1176175794",
@@ -91,8 +98,8 @@ const APPS = [
     trialBadge_fr: "1 semaine",
     shortDesc: "Sales, stock, customer debts and profit, in three languages.",
     shortDesc_fr: "Ventes, stock, dettes des clients et bénéfices, en trois langues.",
-    description: "Shop, pharmacy, depot, bar, restaurant or rental business: E-Sama tracks sales, expenses, stock and profit in real time. Everything works without internet, and Google Drive backup protects your data.",
-    description_fr: "Boutique, pharmacie, dépôt, bar, restaurant ou location de matériel : E-Sama suit les ventes, les dépenses, le stock et le bénéfice en temps réel. Tout marche sans internet, et la sauvegarde Google Drive protège vos données.",
+    description: "Shop, pharmacy, depot, bar, restaurant or rental business: ESama tracks sales, expenses, stock and profit in real time. Everything works without internet, and Google Drive backup protects your data.",
+    description_fr: "Boutique, pharmacie, dépôt, bar, restaurant ou location de matériel : ESama suit les ventes, les dépenses, le stock et le bénéfice en temps réel. Tout marche sans internet, et la sauvegarde Google Drive protège vos données.",
     features: [
       { title: "Sell", text: "Cash, mobile money, credit or split payment, with an invoice." },
       { title: "Track stock", text: "Scan items in and out, with retail, wholesale and purchase prices." },
@@ -171,9 +178,9 @@ const APPS = [
           desc_fr: "Nous utilisons un service de configuration \u00e0 distance pour g\u00e9rer les mises \u00e0 jour, communiquer des messages importants et assurer la conformit\u00e9 des licences.",
           desc_sw: "Tunatumia huduma ya usanidi wa mbali kusimamia masasisho ya programu, kuwasiliana ujumbe muhimu, na kuhakikisha utiifu wa leseni." },
         { title: "Storage Access", title_fr: "Acc\u00e8s au stockage", title_sw: "Ufikiaji wa Hifadhi",
-          desc: "E-Sama requests storage access to export and import business data backups to a location you choose on your device. This allows you to transfer data between devices or recover data in case of device loss. No files outside the app\u2019s backup folder are accessed or modified.",
-          desc_fr: "E-Sama demande l\u2019acc\u00e8s au stockage pour exporter et importer des sauvegardes de donn\u00e9es commerciales vers un emplacement que vous choisissez sur votre appareil. Cela vous permet de transf\u00e9rer des donn\u00e9es entre appareils ou de r\u00e9cup\u00e9rer des donn\u00e9es en cas de perte d\u2019appareil. Aucun fichier en dehors du dossier de sauvegarde n\u2019est consult\u00e9 ou modifi\u00e9.",
-          desc_sw: "E-Sama inaomba ufikiaji wa hifadhi ili kusafirisha na kuleta nakala za data za biashara kwenye eneo unalochagua kwenye kifaa chako. Hii inakuruhusu kuhamisha data kati ya vifaa au kurejesha data ikiwa kifaa kimepotea. Hakuna faili nje ya folda ya nakala inayofikiwa au kubadilishwa." },
+          desc: "ESama requests storage access to export and import business data backups to a location you choose on your device. This allows you to transfer data between devices or recover data in case of device loss. No files outside the app\u2019s backup folder are accessed or modified.",
+          desc_fr: "ESama demande l\u2019acc\u00e8s au stockage pour exporter et importer des sauvegardes de donn\u00e9es commerciales vers un emplacement que vous choisissez sur votre appareil. Cela vous permet de transf\u00e9rer des donn\u00e9es entre appareils ou de r\u00e9cup\u00e9rer des donn\u00e9es en cas de perte d\u2019appareil. Aucun fichier en dehors du dossier de sauvegarde n\u2019est consult\u00e9 ou modifi\u00e9.",
+          desc_sw: "ESama inaomba ufikiaji wa hifadhi ili kusafirisha na kuleta nakala za data za biashara kwenye eneo unalochagua kwenye kifaa chako. Hii inakuruhusu kuhamisha data kati ya vifaa au kurejesha data ikiwa kifaa kimepotea. Hakuna faili nje ya folda ya nakala inayofikiwa au kubadilishwa." },
         { title: "Bluetooth Printing", title_fr: "Impression Bluetooth", title_sw: "Uchapishaji wa Bluetooth",
           desc: "If you connect a Bluetooth thermal printer, the app uses the Bluetooth permission solely to discover and communicate with your printer. No data is sent to any external server through this connection.",
           desc_fr: "Si vous connectez une imprimante thermique Bluetooth, l\u2019application utilise la permission Bluetooth uniquement pour d\u00e9couvrir et communiquer avec votre imprimante. Aucune donn\u00e9e n\u2019est envoy\u00e9e \u00e0 un serveur externe via cette connexion.",
@@ -183,9 +190,9 @@ const APPS = [
           desc_fr: "Les forfaits Premium peuvent inclure des fonctions IA n\u00e9cessitant internet. Une courte description saisie est envoy\u00e9e au backend Creative Muse pour g\u00e9n\u00e9rer du texte trilingue. Vos ventes, stock et clients ne sont pas envoy\u00e9s.",
           desc_sw: "Mipango ya Premium inaweza kujumuisha AI inayohitaji mtandao. Maelezo mafupi yanaweza kutumwa kwa Creative Muse kuzalisha maandishi ya lugha tatu. Mauzo, hesabu na wateja hawatumiliki." },
         { title: "Biometric Authentication", title_fr: "Authentification biom\u00e9trique", title_sw: "Uthibitishaji wa Kibayometriki",
-          desc: "E-Sama supports fingerprint or face unlock for app security. Your biometric data is processed entirely by your device\u2019s hardware and is never accessed or stored by the app.",
-          desc_fr: "E-Sama prend en charge le d\u00e9verrouillage par empreinte digitale ou reconnaissance faciale pour la s\u00e9curit\u00e9 de l\u2019app. Vos donn\u00e9es biom\u00e9triques sont trait\u00e9es enti\u00e8rement par le mat\u00e9riel de votre appareil et ne sont jamais consult\u00e9es ou stock\u00e9es par l\u2019application.",
-          desc_sw: "E-Sama inasaidia kufungua kwa alama ya kidole au uso kwa usalama wa programu. Data yako ya kibayometriki inashughulikiwa kabisa na vifaa vya kifaa chako na haifikiwi au kuhifadhiwa na programu." }
+          desc: "ESama supports fingerprint or face unlock for app security. Your biometric data is processed entirely by your device\u2019s hardware and is never accessed or stored by the app.",
+          desc_fr: "ESama prend en charge le d\u00e9verrouillage par empreinte digitale ou reconnaissance faciale pour la s\u00e9curit\u00e9 de l\u2019app. Vos donn\u00e9es biom\u00e9triques sont trait\u00e9es enti\u00e8rement par le mat\u00e9riel de votre appareil et ne sont jamais consult\u00e9es ou stock\u00e9es par l\u2019application.",
+          desc_sw: "ESama inasaidia kufungua kwa alama ya kidole au uso kwa usalama wa programu. Data yako ya kibayometriki inashughulikiwa kabisa na vifaa vya kifaa chako na haifikiwi au kuhifadhiwa na programu." }
       ],
       termsExtra: [
         { title: "Payments", title_fr: "Paiements", title_sw: "Malipo",
@@ -193,13 +200,13 @@ const APPS = [
           desc_fr: "Tous les paiements sont non remboursables une fois qu\u2019une cl\u00e9 de licence a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9e et livr\u00e9e.",
           desc_sw: "Malipo yote hayarudishwi mara ufunguo wa leseni ukishatolewa na kupokelewa." },
         { title: "Cloud Backup", title_fr: "Sauvegarde cloud", title_sw: "Hifadhi ya Wingu",
-          desc: "Cloud backup stores your data on Google Drive using your Google account. You are responsible for the security of your Google account. E-Sama is not liable for data loss or unauthorized access to your Google Drive.",
-          desc_fr: "La sauvegarde cloud stocke vos donn\u00e9es sur Google Drive via votre compte Google. Vous \u00eates responsable de la s\u00e9curit\u00e9 de votre compte Google. E-Sama n\u2019est pas responsable de la perte de donn\u00e9es ou de l\u2019acc\u00e8s non autoris\u00e9 \u00e0 votre Google Drive.",
-          desc_sw: "Hifadhi ya wingu inahifadhi data yako kwenye Google Drive kupitia akaunti yako ya Google. Unawajibika kwa usalama wa akaunti yako ya Google. E-Sama haiwajibiki kwa upotezaji wa data au ufikiaji usioruhusiwa." },
+          desc: "Cloud backup stores your data on Google Drive using your Google account. You are responsible for the security of your Google account. ESama is not liable for data loss or unauthorized access to your Google Drive.",
+          desc_fr: "La sauvegarde cloud stocke vos donn\u00e9es sur Google Drive via votre compte Google. Vous \u00eates responsable de la s\u00e9curit\u00e9 de votre compte Google. ESama n\u2019est pas responsable de la perte de donn\u00e9es ou de l\u2019acc\u00e8s non autoris\u00e9 \u00e0 votre Google Drive.",
+          desc_sw: "Hifadhi ya wingu inahifadhi data yako kwenye Google Drive kupitia akaunti yako ya Google. Unawajibika kwa usalama wa akaunti yako ya Google. ESama haiwajibiki kwa upotezaji wa data au ufikiaji usioruhusiwa." },
         { title: "Storage Access", title_fr: "Acc\u00e8s au stockage", title_sw: "Ufikiaji wa Hifadhi",
-          desc: "E-Sama requires access to device storage to export and import local backups. This permission is used only for backup and restore operations initiated by you. The app does not access, read, or modify any files outside its own backup folder.",
-          desc_fr: "E-Sama n\u00e9cessite l\u2019acc\u00e8s au stockage de l\u2019appareil pour exporter et importer des sauvegardes locales. Cette permission n\u2019est utilis\u00e9e que pour les op\u00e9rations de sauvegarde et restauration que vous initiez. L\u2019application n\u2019acc\u00e8de, ne lit ni ne modifie aucun fichier en dehors de son propre dossier de sauvegarde.",
-          desc_sw: "E-Sama inahitaji ufikiaji wa hifadhi ya kifaa ili kusafirisha na kuleta nakala za hifadhi za ndani. Ruhusa hii inatumika tu kwa shughuli za kuhifadhi na kurejesha unazozindua wewe. Programu haifikii, haisomi wala haibadilishi faili yoyote nje ya folda yake ya nakala." }
+          desc: "ESama requires access to device storage to export and import local backups. This permission is used only for backup and restore operations initiated by you. The app does not access, read, or modify any files outside its own backup folder.",
+          desc_fr: "ESama n\u00e9cessite l\u2019acc\u00e8s au stockage de l\u2019appareil pour exporter et importer des sauvegardes locales. Cette permission n\u2019est utilis\u00e9e que pour les op\u00e9rations de sauvegarde et restauration que vous initiez. L\u2019application n\u2019acc\u00e8de, ne lit ni ne modifie aucun fichier en dehors de son propre dossier de sauvegarde.",
+          desc_sw: "ESama inahitaji ufikiaji wa hifadhi ya kifaa ili kusafirisha na kuleta nakala za hifadhi za ndani. Ruhusa hii inatumika tu kwa shughuli za kuhifadhi na kurejesha unazozindua wewe. Programu haifikii, haisomi wala haibadilishi faili yoyote nje ya folda yake ya nakala." }
       ]
     }
   },
@@ -218,7 +225,7 @@ const APPS = [
     category: "Productivity",
     price: "free",
     hasGuide: true,
-    version: "1.0.7",
+    version: "1.1.0",
     languages: ["English", "Fran\u00e7ais"],
     icon: appAsset("velora", "icon.webp"),
     screenshots: [
@@ -248,7 +255,9 @@ const APPS = [
       // Temporarily hidden while Velora is free:
       // appAsset("velora", "screenshots/velora-license-activate.webp"),
       // appAsset("velora", "screenshots/velora-license-buy.webp"),
-      appAsset("velora", "screenshots/velora-widget.webp")
+      appAsset("velora", "screenshots/velora-widget.webp"),
+      appAsset("velora", "screenshots/velora-widget-tasks.webp"),
+      appAsset("velora", "screenshots/velora-widget-dark.webp")
     ],
     downloadUrl: "https://play.google.com/store/apps/details?id=dev.samandari.velora",
     downloadSource: "playstore",

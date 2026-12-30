@@ -9,7 +9,7 @@ A simple static marketplace to discover and download Android apps built by indep
 | App | Category | Status |
 |-----|----------|--------|
 | **FabWash** • Carwash Management System | Business | Available |
-| **E-Sama** • Boutique & POS Management | Business | Available |
+| **ESama** • Boutique & POS Management | Business | Available |
 | **Velora** • Productivity & Wellness | Productivity | Available |
 | **NotifSpy** • Notification Tracker | Utility | In Development |
 
@@ -21,7 +21,7 @@ A simple static marketplace to discover and download Android apps built by indep
 - User guides and legal pages with a table of contents
 - Day / night mode, the signs light up when night falls
 - Shops open once per visit; all motion is off when the visitor asked for less
-- English / French (E-Sama guide and legal pages also in Kiswahili)
+- English / French (ESama guide and legal pages also in Kiswahili)
 - Fully responsive (mobile, tablet, desktop)
 
 ## Tech
@@ -47,7 +47,7 @@ shutter. Fonts: Bungee for signs, Figtree for everything else.
 
 `apps/esama/privacy.html` and `apps/esama/terms.html` are generated, fully static
 pages (Google's OAuth review reads them without running JavaScript). After editing
-E-Sama's text in `assets/js/legal-full.js`, regenerate them:
+ESama's text in `assets/js/legal-full.js`, regenerate them:
 
 ```bash
 node scripts/generate-static-legal.js esama

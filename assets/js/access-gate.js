@@ -15,7 +15,7 @@
   const SCRIPT_EL = document.currentScript;
 
   const APP_META = {
-    esama: { name: "E-Sama" },
+    esama: { name: "ESama" },
     velora: { name: "Velora" },
     fabwash: { name: "FabWash" },
     notifspy: { name: "NotifSpy" }
